@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Dialog from "./Dialog";
-import { yuan } from "@/lib/storage";
+import { priceLabel, yuan } from "@/lib/storage";
 import type { Product } from "@/lib/types";
 
 interface Props {
@@ -13,6 +13,8 @@ interface Props {
   onApply: (product: Product, price: number) => void;
   /** 单次改价：只往购物车塞一行特殊价 */
   onAddOnce: (product: Product, price: number) => void;
+  /** 改价说明：带着来源标注并进这一单的备注 */
+  onNote: (line: string) => void;
 }
 
 const PRESETS = [9.8, 9, 8.5, 8, 7.5, 7];
@@ -23,11 +25,13 @@ export default function ProductPriceDialog({
   onClose,
   onApply,
   onAddOnce,
+  onNote,
 }: Props) {
   const [mode, setMode] = useState<"rate" | "fixed">("rate");
   const [scope, setScope] = useState<"permanent" | "once">("permanent");
   const [rate, setRate] = useState("9");
   const [fixed, setFixed] = useState("");
+  const [note, setNote] = useState("");
 
   useEffect(() => {
     if (!open || !product) return;
@@ -35,6 +39,7 @@ export default function ProductPriceDialog({
     setScope("permanent");
     setRate("9");
     setFixed(String(product.price));
+    setNote("");
   }, [open, product]);
 
   if (!product) return null;
@@ -47,12 +52,15 @@ export default function ProductPriceDialog({
       ? Math.round(base * (rateNum / 10) * 100) / 100
       : Math.round(fixedNum * 100) / 100;
 
+  // 直接定价允许 0（送），折扣没有 0 折的意义
   const valid =
-    mode === "rate" ? rateNum > 0 && rateNum < 10 : fixedNum > 0 && fixedNum < base;
+    mode === "rate" ? rateNum > 0 && rateNum < 10 : fixedNum >= 0 && fixedNum < base;
   const canRestore = product.basePrice !== undefined && product.price !== product.basePrice;
 
   const submit = () => {
     if (!valid) return;
+    const text = note.trim();
+    if (text) onNote(`${product.name}${scope === "once" ? "单次价" : "永久改价"}理由：${text}`);
     if (scope === "once") onAddOnce(product, next);
     else onApply({ ...product, basePrice: base }, next);
   };
@@ -63,7 +71,7 @@ export default function ProductPriceDialog({
       onClose={onClose}
       width={480}
       title="编辑价格"
-      subtitle={`${product.name} · 现价 ${yuan(product.price)}`}
+      subtitle={`${product.name} · 现价 ${priceLabel(product.price)}`}
       footer={
         <>
           <button className="btn btn-text" onClick={onClose}>
@@ -71,8 +79,8 @@ export default function ProductPriceDialog({
           </button>
           <button className="btn btn-filled" disabled={!valid} onClick={submit}>
             {scope === "once"
-              ? `以 ${yuan(valid ? next : 0)} 加入购物车`
-              : `应用新价 ${yuan(valid ? next : product.price)}`}
+              ? `以 ${priceLabel(valid ? next : 0)} 加入购物车`
+              : `应用新价 ${priceLabel(valid ? next : product.price)}`}
           </button>
         </>
       }
@@ -96,8 +104,8 @@ export default function ProductPriceDialog({
       </div>
       <div className="muted" style={{ marginTop: 8 }}>
         {scope === "permanent"
-          ? "改的是货架上的价格，之后每笔都按新价计算"
-          : "货架原价不变，只把这一件按特殊价加入购物车"}
+          ? "修改货架价格，之后每笔按新价计算"
+          : "货架价格不变，这一件按特殊价加入购物车"}
       </div>
 
       <div className="t-label" style={{ opacity: 0.7, margin: "18px 0 8px" }}>
@@ -164,6 +172,18 @@ export default function ProductPriceDialog({
         </div>
       )}
 
+      <div style={{ marginTop: 18 }}>
+        <div className="t-label" style={{ opacity: 0.7, marginBottom: 6 }}>
+          备注（可选）
+        </div>
+        <input
+          className="field"
+          placeholder="例如：老客价、临期、样品"
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+        />
+      </div>
+
       <div
         className="flex items-center justify-between"
         style={{
@@ -185,7 +205,7 @@ export default function ProductPriceDialog({
             {scope === "once" ? "这一件的结算价" : "调整后售价"}
           </div>
           <div style={{ fontSize: 28, fontWeight: 800, lineHeight: 1.2 }}>
-            {yuan(valid ? next : product.price)}
+            {priceLabel(valid ? next : product.price)}
           </div>
         </div>
         <div className="muted" style={{ textAlign: "right" }}>

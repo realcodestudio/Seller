@@ -13,7 +13,26 @@ interface Props {
 }
 
 /** 弹窗可嵌套（如选图裁剪叠在活动设置上），Esc 只关最上面那层 */
-const stack: symbol[] = [];
+const openDialogs = new Map<symbol, HTMLElement>();
+
+const depth = (node: HTMLElement) => {
+  let d = 0;
+  for (let p = node.parentElement; p; p = p.parentElement) d += 1;
+  return d;
+};
+
+/** 最上层 = DOM 里最深的那个；一样深就取文档里靠后的那个 */
+function isTopmost(node: HTMLElement) {
+  for (const other of openDialogs.values()) {
+    if (other === node) continue;
+    const gap = depth(node) - depth(other);
+    if (gap < 0) return false;
+    if (gap === 0 && (node.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING) > 0) {
+      return false;
+    }
+  }
+  return true;
+}
 
 export default function Dialog({
   open,
@@ -25,17 +44,21 @@ export default function Dialog({
   children,
 }: Props) {
   const token = useRef(Symbol());
+  const panel = useRef<HTMLDivElement | null>(null);
+  /** 这一下按下是不是落在遮罩上：只在起落都在遮罩时才关，拖字选中拖出窗外不该把弹窗带走 */
+  const downOnMask = useRef(false);
   useEffect(() => {
     if (!open) return;
-    stack.push(token.current);
+    const node = panel.current;
+    if (!node) return;
+    openDialogs.set(token.current, node);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && stack[stack.length - 1] === token.current) onClose();
+      if (e.key === "Escape" && isTopmost(node)) onClose();
     };
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
-      const i = stack.indexOf(token.current);
-      if (i >= 0) stack.splice(i, 1);
+      openDialogs.delete(token.current);
     };
   }, [open, onClose]);
 
@@ -45,12 +68,19 @@ export default function Dialog({
     <div
       className="fixed inset-0 z-40 grid place-items-center p-6"
       style={{ background: "color-mix(in srgb, #1d1b20 45%, transparent)" }}
-      onClick={onClose}
+      onPointerDown={(e) => {
+        downOnMask.current = e.target === e.currentTarget;
+      }}
+      onPointerUp={(e) => {
+        const dismiss = downOnMask.current && e.target === e.currentTarget;
+        downOnMask.current = false;
+        if (dismiss) onClose();
+      }}
     >
       <div
+        ref={panel}
         role="dialog"
         aria-label={title}
-        onClick={(e) => e.stopPropagation()}
         style={{
           width,
           maxWidth: "100%",

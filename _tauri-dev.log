@@ -1,0 +1,65 @@
+     Running BeforeDevCommand (`npm run desktop:dev`)
+
+> sellers@0.1.0 desktop:dev
+> vite --config desktop/vite.config.ts
+
+       Error Found version mismatched Tauri packages. Make sure the NPM package and Rust crate versions are on the same major/minor releases:
+tauri (v2.10.3) : @tauri-apps/api (v2.12.5)
+        Warn Waiting for your frontend dev server to start on http://127.0.0.1:5173/...
+[2m下午11:29:18[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m Re-optimizing dependencies because lockfile has changed
+
+  [32m[1mVITE[22m v7.3.7[39m  [2mready in [0m[1m5347[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m5173[22m/[39m
+     Running DevCommand (`cargo  run --no-default-features --color always --`)
+        Info Watching E:\Sellers\src-tauri for changes...
+[1m[32m   Compiling[0m sellers v0.1.0 (E:\Sellers\src-tauri)
+[1m[36m    Building[0m [=======================> ] 395/398: selle...[1m[36m    Building[0m [=======================> ] 396/398: sellers [1m[36m    Building[0m [=======================> ] 397/398: selle...                                                            [1m[32m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 23.58s
+[1m[32m     Running[0m `target\debug\sellers.exe`
+[2m下午11:31:17[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/TitleBar.tsx, /styles.css[22m
+[2m下午11:31:17[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
+[2m下午11:36:11[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
+[2m下午11:36:23[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
+[2m下午11:36:32[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
+[2m下午11:36:49[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/TitleBar.tsx, /styles.css[22m
+[2m下午11:42:45[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
+[2m下午11:42:48[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
+[2m下午11:42:51[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
+[2m下午11:42:55[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
+[2m下午11:42:59[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /styles.css[22m
+[2m下午11:43:07[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /styles.css[22m
+[2m下午11:43:42[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
+[2m下午11:44:02[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
+[2m下午11:44:10[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
+[2m下午11:44:14[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
+[2m下午11:44:25[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/page.tsx, /styles.css[22m
+[2m下午11:44:29[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
+[2m下午11:44:41[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
+[2m下午11:44:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
+[2m下午11:51:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx[22m
+[2m下午11:51:35[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx[22m
+[2m下午11:51:41[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
+[2m下午11:51:44[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
+[2m下午11:51:48[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
+[2m下午11:51:52[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
+[2m下午11:51:56[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /styles.css[22m
+[2m下午11:52:04[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /styles.css[22m
+[2m下午11:52:12[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /styles.css[22m
+[2m下午11:52:25[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
+[2m下午11:52:34[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
+[2m下午11:52:42[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
+[2m下午11:52:45[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
+[2m下午11:53:01[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
+[2m上午12:01:43[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx[22m
+[2m上午12:01:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx[22m
+[2m上午12:01:59[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
+[2m上午12:02:03[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
+[2m上午12:02:07[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
+[2m上午12:02:14[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
+[2m上午12:02:19[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /styles.css[22m
+[2m上午12:02:29[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /styles.css[22m
+[2m上午12:02:34[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /styles.css[22m
+[2m上午12:02:39[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
+[2m上午12:02:45[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
+[2m上午12:02:53[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
+[2m上午12:02:58[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m

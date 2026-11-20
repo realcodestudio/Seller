@@ -1,0 +1,87 @@
+@import "tailwindcss" source(none);
+@source ".";
+@source "../src";
+@import "../src/app/globals.css";
+
+/* ---------- 自绘标题栏：只有 Tauri 窗口会给 <html> 挂 has-titlebar ---------- */
+:root {
+  --titlebar: 40px;
+}
+
+html.has-titlebar body {
+  padding-top: var(--titlebar);
+}
+
+/* 页面里的整屏高度得让开这一条，否则底部被顶出窗口 */
+html.has-titlebar .h-screen {
+  height: calc(100vh - var(--titlebar));
+}
+html.has-titlebar .min-h-screen {
+  min-height: calc(100vh - var(--titlebar));
+}
+
+/* 提示条本来贴顶，现在从标题栏下面起 */
+html.has-titlebar .toast-host {
+  top: calc(var(--titlebar) + 24px);
+}
+
+.titlebar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: var(--titlebar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: color-mix(in srgb, var(--md-surface) 62%, transparent);
+  backdrop-filter: blur(14px) saturate(1.5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  border-bottom: 1px solid color-mix(in srgb, var(--md-outline-variant) 55%, transparent);
+  color: var(--md-on-surface-variant);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.titlebar-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding-left: 12px;
+}
+
+.titlebar-name img {
+  width: 25px;
+  height: 25px;
+}
+
+.titlebar-buttons {
+  display: flex;
+  align-self: stretch;
+}
+
+.titlebar-btn {
+  width: 46px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.titlebar-btn:hover {
+  background: color-mix(in srgb, var(--md-on-surface) 8%, transparent);
+}
+
+.titlebar-btn:active {
+  background: color-mix(in srgb, var(--md-on-surface) 14%, transparent);
+}
+
+.titlebar-close:hover {
+  background: var(--md-error);
+  color: var(--md-on-error);
+}

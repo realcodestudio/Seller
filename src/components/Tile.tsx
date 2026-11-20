@@ -10,6 +10,8 @@ interface Props {
   selected?: boolean;
   disabled?: boolean;
   iconSize?: number;
+  /** 只留图标，文字挪到 aria-label/title（卡片操作位太窄时用） */
+  iconOnly?: boolean;
   style?: React.CSSProperties;
   onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
   title?: string;
@@ -24,6 +26,7 @@ export default function Tile({
   selected,
   disabled,
   iconSize = 26,
+  iconOnly,
   style,
   onClick,
   title,
@@ -45,13 +48,14 @@ export default function Tile({
     <button
       type="button"
       title={title ?? label}
+      aria-label={iconOnly ? label : undefined}
       disabled={disabled}
       onClick={onClick}
-      className={`tile ${toneClass} ${selected ? "tile-selected" : ""}`}
+      className={`tile ${toneClass} ${selected ? "tile-selected" : ""} ${iconOnly ? "tile-icon" : ""}`}
       style={style}
     >
       <Icon size={iconSize} strokeWidth={2.2} />
-      <span className="tile-label">{label}</span>
+      {!iconOnly && <span className="tile-label">{label}</span>}
       {hint && <span className="tile-label" style={{ opacity: 0.65 }}>{hint}</span>}
     </button>
   );

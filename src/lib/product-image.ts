@@ -36,3 +36,20 @@ export function productImage(name: string, custom?: string): string {
 </svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
+
+/** 活动没设头图时，按名称+日期生成的 4:3 横幅底图（SVG，铺满卡片也不糊） */
+export function activityCover(name: string, date = ""): string {
+  const seed = hash(`${name}|${date}`);
+  const [c1, c2] = PALETTE[seed % PALETTE.length];
+  const blobs = [0, 1, 2].map((i) => {
+    const s = hash(`${name}#${i}#${date}`);
+    return { cx: 30 + (s % 260), cy: 24 + ((s >>> 9) % 190), r: 44 + ((s >>> 18) % 62) };
+  });
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+<rect width="320" height="240" fill="url(#g)"/>
+<g fill="#fff">${blobs.map((b) => `<circle cx="${b.cx}" cy="${b.cy}" r="${b.r}" opacity="0.14"/>`).join("")}</g>
+<rect x="0" y="${150 + (seed % 40)}" width="320" height="90" fill="#000" opacity="0.1"/>
+</svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}

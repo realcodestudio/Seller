@@ -8,18 +8,40 @@ interface Props {
   open: boolean;
   src: string | null;
   name?: string;
+  /** 裁剪框与导出尺寸，默认货架图的 1:1 */
+  ratio?: CropRatio;
+  heading?: string;
   onClose: () => void;
   onDone: (dataUrl: string) => void;
 }
 
-const BOX_W = 336;
-const BOX_H = 336; // 1:1，和货架瓷砖一致
-const OUT_W = 640;
-const OUT_H = 640;
+export interface CropRatio {
+  boxW: number;
+  boxH: number;
+  outW: number;
+  outH: number;
+  label: string;
+}
+
+const SQUARE: CropRatio = { boxW: 336, boxH: 336, outW: 640, outH: 640, label: "1:1" };
+/** 活动卡片头图用的横幅 */
+export const BANNER: CropRatio = { boxW: 336, boxH: 252, outW: 640, outH: 480, label: "4:3" };
+/** 顾客屏空车轮播的宣传图：同样是 4:3，但导出翻倍，平板铺满一屏才不糊 */
+export const PROMO: CropRatio = { boxW: 336, boxH: 252, outW: 1280, outH: 960, label: "4:3" };
 const DPR = 2;
 
-export default function ImageCropperDialog({ open, src, name, onClose, onDone }: Props) {
+export default function ImageCropperDialog({
+  open,
+  src,
+  name,
+  ratio = SQUARE,
+  heading = "裁剪货架图",
+  onClose,
+  onDone,
+}: Props) {
+  const { boxW: BOX_W, boxH: BOX_H, outW: OUT_W, outH: OUT_H } = ratio;
   const [img, setImg] = useState<HTMLImageElement | null>(null);
+  const [failed, setFailed] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [tx, setTx] = useState(0);
   const [ty, setTy] = useState(0);
@@ -33,8 +55,10 @@ export default function ImageCropperDialog({ open, src, name, onClose, onDone }:
     setTx(0);
     setTy(0);
     setRot(0);
+    setFailed(false);
     const image = new Image();
     image.onload = () => setImg(image);
+    image.onerror = () => setFailed(true);
     image.src = src;
     return () => setImg(null);
   }, [open, src]);
@@ -102,8 +126,8 @@ export default function ImageCropperDialog({ open, src, name, onClose, onDone }:
       open={open}
       onClose={onClose}
       width={420}
-      title="裁剪货架图"
-      subtitle={`${name ?? "商品"} · 1:1 比例，拖动可移动，滚轮/滑块缩放`}
+      title={heading}
+      subtitle={`${name ?? "图片"} · ${ratio.label} 比例，拖动移动，滚轮缩放`}
       footer={
         <>
           <button className="btn btn-text" onClick={onClose}>
@@ -201,8 +225,19 @@ export default function ImageCropperDialog({ open, src, name, onClose, onDone }:
         </button>
       </div>
 
-      <div className="muted" style={{ marginTop: 10, textAlign: "center" }}>
-        缩放 {zoom.toFixed(2)}× · 导出 {OUT_W}×{OUT_H} JPEG · 约 {sizeKb} KB
+      <div
+        className={failed ? "" : "muted"}
+        style={{
+          marginTop: 10,
+          textAlign: "center",
+          fontSize: 13,
+          fontWeight: failed ? 700 : 400,
+          color: failed ? "var(--md-error)" : undefined,
+        }}
+      >
+        {failed
+          ? "图片无法读取，可能已损坏或格式不支持"
+          : `缩放 ${zoom.toFixed(2)}× · 导出 ${OUT_W}×${OUT_H} JPEG · 约 ${sizeKb} KB`}
       </div>
     </Dialog>
   );

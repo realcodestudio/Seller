@@ -21,7 +21,7 @@ export default function Toast({ toast }: { toast: ToastState | null }) {
 
   return (
     <div
-      className="pointer-events-none fixed left-1/2 top-6 z-50"
+      className="toast-host pointer-events-none fixed left-1/2 top-6 z-50"
       style={{
         transform: `translate(-50%, ${visible ? "0" : "-24px"})`,
         opacity: visible ? 1 : 0,

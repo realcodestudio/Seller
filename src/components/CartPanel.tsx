@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  BadgePercent,
   Banknote,
   MessageCircle,
   Minus,
@@ -12,8 +13,10 @@ import {
   X,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import MarqueeText from "./MarqueeText";
 import Tile from "./Tile";
-import type { CartLine, PaymentMethod } from "@/lib/types";
+import type { CartLine, DiscountRule, PaymentMethod } from "@/lib/types";
+import type { Pricing } from "@/lib/discount";
 import { PAYMENT_LABELS } from "@/lib/types";
 import { yuan } from "@/lib/storage";
 
@@ -21,12 +24,19 @@ interface Props {
   cart: CartLine[];
   payment: PaymentMethod;
   note: string;
+  /** 弹窗里已经记下的带来源说明，只展示不编辑 */
+  autoNote: string;
   onPaymentChange: (method: PaymentMethod) => void;
   onNoteChange: (value: string) => void;
   onQty: (productId: string, delta: number) => void;
   onRemove: (productId: string) => void;
   onClear: () => void;
   onCheckout: () => void;
+  /** 优惠后的价格：原价、减掉多少、应收 */
+  pricing: Pricing;
+  /** 当前选的优惠规则，没选就是 null */
+  rule: DiscountRule | null;
+  onDiscount: () => void;
 }
 
 const METHOD_ICONS: Record<PaymentMethod, LucideIcon> = {
@@ -41,18 +51,21 @@ export default function CartPanel({
   cart,
   payment,
   note,
+  autoNote,
   onPaymentChange,
   onNoteChange,
   onQty,
   onRemove,
   onClear,
   onCheckout,
+  pricing,
+  rule,
+  onDiscount,
 }: Props) {
-  const total = cart.reduce((sum, l) => sum + l.price * l.qty, 0);
   const count = cart.reduce((sum, l) => sum + l.qty, 0);
 
   return (
-    <section className="card">
+    <section className="card" data-cart-target="">
       <div className="card-head">
         <div className="t-display">购物车</div>
         {cart.length > 0 && (
@@ -97,13 +110,8 @@ export default function CartPanel({
                     height={56}
                   />
                   <div className="flex-1 min-w-0">
-                    <div
-                      className="truncate"
-                      style={{ fontWeight: 650, fontSize: 15 }}
-                    >
-                      {line.name}
-                    </div>
-                    <div className="muted">
+                    <MarqueeText className="cart-line-name">{line.name}</MarqueeText>
+                    <MarqueeText className="muted">
                       {yuan(line.price)} / 件
                       {line.once && line.listPrice !== undefined && (
                         <span
@@ -130,12 +138,9 @@ export default function CartPanel({
                           单次价
                         </span>
                       )}
-                    </div>
+                    </MarqueeText>
                   </div>
-                  <div
-                    className="t-price"
-                    style={{ width: 84, textAlign: "right" }}
-                  >
+                  <div className="t-price cart-line-total">
                     {yuan(line.price * line.qty)}
                   </div>
                 </div>
@@ -209,46 +214,62 @@ export default function CartPanel({
         <input
           className="field"
           inputMode="text"
-          placeholder="选填，记在这一笔上"
+          placeholder="本笔备注"
           value={note}
           onChange={(e) => onNoteChange(e.target.value)}
         />
+        {autoNote && (
+          <div className="muted" style={{ marginTop: 8, lineHeight: 1.5 }}>
+            {autoNote}
+          </div>
+        )}
 
         <div
           className="flex items-end justify-between"
           style={{ margin: "18px 0 14px" }}
         >
-          <div>
+          <div style={{ minWidth: 0 }}>
             <div className="t-label" style={{ opacity: 0.7 }}>
               合计 {count} 件
             </div>
-            <div
-              style={{
-                fontSize: 38,
-                fontWeight: 800,
-                lineHeight: 1.1,
-                color: "var(--md-primary)",
-                fontVariantNumeric: "tabular-nums",
-              }}
-            >
-              {yuan(total)}
-            </div>
+            {pricing.off > 0 && (
+              <MarqueeText className="cart-was">
+                原价 {yuan(pricing.base)} · {pricing.label} 减 {yuan(pricing.off)}
+              </MarqueeText>
+            )}
+            <MarqueeText className="cart-total">{yuan(pricing.due)}</MarqueeText>
           </div>
         </div>
 
-        <button
-          className="btn btn-checkout"
-          disabled={cart.length === 0}
-          onClick={onCheckout}
-        >
-          <span className="flex items-center gap-3">
-            <Wallet size={28} strokeWidth={2.2} />
-            结账
-          </span>
-          <span className="tile-label" style={{ fontSize: 13, opacity: 0.85 }}>
-            完成本次交易并记入售出记录
-          </span>
-        </button>
+        <div className="checkout-row">
+          <button
+            className="btn btn-checkout"
+            disabled={cart.length === 0}
+            onClick={onCheckout}
+          >
+            <span className="flex items-center gap-3">
+              <Wallet size={23} strokeWidth={2.2} />
+              结账
+            </span>
+          </button>
+          <button
+            type="button"
+            className={`btn btn-discount${rule ? " btn-discount-on" : ""}`}
+            disabled={cart.length === 0}
+            onClick={onDiscount}
+            aria-label={
+              rule
+                ? `整单优惠 ${pricing.label}，已减 ${yuan(pricing.off)}`
+                : "整单优惠，打折或抹零"
+            }
+          >
+            <BadgePercent size={22} strokeWidth={2.2} />
+            <span>{rule ? pricing.label : "优惠"}</span>
+            {rule && pricing.off > 0 && (
+              <span style={{ fontSize: 12 }}>−{yuan(pricing.off)}</span>
+            )}
+          </button>
+        </div>
       </div>
     </section>
   );

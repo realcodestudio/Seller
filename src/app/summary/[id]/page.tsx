@@ -1,13 +1,14 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import { ArrowLeft, Clock, Download, Store, Trophy, Wallet } from "lucide-react";
+import { ArrowLeft, Clock, Download, Package, Store, Trophy, Wallet } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import Tile from "@/components/Tile";
 import Toast, { type ToastState } from "@/components/Toast";
 import { downloadRecordsXlsx } from "@/lib/export-xlsx";
 import { productImage } from "@/lib/product-image";
+import { stockLines, stockFlag, stockNote, type StockLine } from "@/lib/stock";
 import { useActivities, useRecords } from "@/lib/store";
 import { yuan } from "@/lib/storage";
 
@@ -28,10 +29,26 @@ function every(ms: number): string {
 const hhmm = (ms: number) =>
   new Date(ms).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
 
+/** 卖超和售罄要紧，其余状况淡标 */
+const stockTone = (line: StockLine) => {
+  const flag = stockFlag(line);
+  if (flag === "over") return { color: "var(--md-error)", fontWeight: 800 };
+  if (flag === "sold-out") return { color: "var(--md-error)", fontWeight: 700 };
+  return { color: "var(--md-on-surface-variant)", fontWeight: 600 };
+};
+
+const STOCK_GRID = {
+  display: "grid",
+  gridTemplateColumns: "minmax(0, 1fr) 92px 92px 92px minmax(128px, 1fr)",
+  gap: 12,
+} as const;
+
+const NUM = { textAlign: "right", fontVariantNumeric: "tabular-nums" } as const;
+
 export default function ClosingReport() {
   const params = useParams<{ id: string }>();
   const activityId = params?.id ?? "";
-  const [activities] = useActivities();
+  const [activities, , activitiesReady] = useActivities();
   const [allRecords, , ready] = useRecords();
   const [toast, setToast] = useState<ToastState | null>(null);
 
@@ -69,7 +86,10 @@ export default function ClosingReport() {
       records,
       count: records.length,
       revenue: records.reduce((sum, r) => sum + r.total, 0),
+      /** 整单优惠减掉多少，原价就是实收加回来 */
+      off: records.reduce((sum, r) => sum + (r.disc?.off ?? 0), 0),
       pieces: records.reduce((sum, r) => sum + r.count, 0),
+      stock: stockLines(activity?.products ?? [], records),
       top: [...board.values()].sort((a, b) => b.qty - a.qty).slice(0, 3),
       gap: times.length >= 2 ? (times[times.length - 1] - times[0]) / (times.length - 1) : 0,
       span: times.length ? times[times.length - 1] - times[0] : 0,
@@ -78,16 +98,28 @@ export default function ClosingReport() {
     };
   }, [activity, activityId, allRecords]);
 
-  const exportSheet = useCallback(() => {
+  /** 合计只统计录过进货件数的货物 */
+  const totalsStock = useMemo(() => {
+    const tracked = stats.stock.filter((l) => l.view.tracked);
+    return {
+      bought: tracked.reduce((sum, l) => sum + l.view.left + l.view.sold, 0),
+      sold: stats.stock.reduce((sum, l) => sum + l.view.sold, 0),
+      left: tracked.reduce((sum, l) => sum + l.view.left, 0),
+    };
+  }, [stats.stock]);
+
+  const exportSheet = useCallback(async () => {
     if (stats.records.length === 0) {
-      setToast({ text: "本场还没有成交记录", tone: "warn" });
+      setToast({ text: "本场还没有成交", tone: "warn" });
       return;
     }
-    downloadRecordsXlsx(activity, stats.records);
-    setToast({ text: `已导出 ${stats.records.length} 条售出记录` });
+    const file = await downloadRecordsXlsx(activity, stats.records);
+    setToast({
+      text: file ? `已导出 ${stats.records.length} 条售出记录` : "已取消导出",
+    });
   }, [activity, stats.records]);
 
-  if (!ready) {
+  if (!ready || !activitiesReady) {
     return <div className="muted" style={{ padding: 32 }}>正在读取本地数据…</div>;
   }
 
@@ -96,7 +128,7 @@ export default function ClosingReport() {
       <div style={{ padding: 32 }}>
         <div className="t-display">找不到这场活动</div>
         <div className="muted" style={{ margin: "8px 0 20px" }}>
-          它可能已被删除，回到列表另选一场。
+          它可能已被删除。
         </div>
         <Link href="/">
           <Tile icon={ArrowLeft} label="活动列表" tone="tonal" />
@@ -196,6 +228,9 @@ export default function ClosingReport() {
           <div style={{ textAlign: "right", fontSize: 16, opacity: 0.85 }}>
             <div>{stats.count} 笔成交</div>
             <div style={{ marginTop: 4 }}>{stats.pieces} 件商品</div>
+            {stats.off > 0 && (
+              <div style={{ marginTop: 4 }}>整单优惠 减 {yuan(stats.off)}</div>
+            )}
             <div style={{ marginTop: 4 }}>
               {stats.first ? `${hhmm(stats.first)} 开张 · ${hhmm(stats.last)} 最后一单` : "还没有成交"}
             </div>
@@ -222,7 +257,7 @@ export default function ClosingReport() {
               <div className="muted" style={{ marginTop: 4 }}>
                 {stats.count >= 2
                   ? `首末两单相隔 ${every(stats.span)}`
-                  : "至少两笔成交才算得出间隔"}
+                  : "两笔以上成交才有间隔"}
               </div>
             </div>
           </div>
@@ -241,7 +276,7 @@ export default function ClosingReport() {
           <div className="flex items-center gap-2" style={{ margin: "8px 0 14px" }}>
             <Trophy size={24} strokeWidth={2.4} color="var(--md-tertiary)" />
             <div className="t-display" style={{ fontSize: 26 }}>
-              最畅销 TOP3
+              销量前三
             </div>
             <span className="muted">按售出件数</span>
           </div>
@@ -257,7 +292,7 @@ export default function ClosingReport() {
                 border: "1px dashed var(--md-outline-variant)",
               }}
             >
-              本场还没有售出任何商品
+              本场没有售出商品
             </div>
           ) : (
             <div
@@ -341,6 +376,105 @@ export default function ClosingReport() {
                   </div>
                 </article>
               ))}
+            </div>
+          )}
+        </section>
+        <section>
+          <div className="flex items-center gap-2" style={{ margin: "8px 0 14px" }}>
+            <Package size={24} strokeWidth={2.4} color="var(--md-secondary)" />
+            <div className="t-display" style={{ fontSize: 26 }}>
+              库存结存
+            </div>
+            <span className="muted">进货减去已售，按现存记录算</span>
+          </div>
+
+          {stats.stock.length === 0 ? (
+            <div
+              className="muted"
+              style={{
+                padding: 32,
+                textAlign: "center",
+                borderRadius: "var(--shape-xl)",
+                background: "var(--md-surface-container-low)",
+                border: "1px dashed var(--md-outline-variant)",
+              }}
+            >
+              没有货物录过进货件数
+            </div>
+          ) : (
+            <div
+              style={{
+                borderRadius: "var(--shape-xl)",
+                border: "1px solid var(--md-outline-variant)",
+                background: "var(--md-surface-container-low)",
+                overflow: "hidden",
+              }}
+            >
+              <div
+                className="t-label"
+                style={{
+                  ...STOCK_GRID,
+                  padding: "14px 24px",
+                  background: "var(--md-surface-container)",
+                  borderBottom: "1px solid var(--md-outline-variant)",
+                }}
+              >
+                <span>商品</span>
+                <span style={{ textAlign: "right" }}>进货</span>
+                <span style={{ textAlign: "right" }}>已售</span>
+                <span style={{ textAlign: "right" }}>结存</span>
+                <span>状态</span>
+              </div>
+
+              {stats.stock.map((line, i) => (
+                <div
+                  key={`${line.name}-${i}`}
+                  style={{
+                    ...STOCK_GRID,
+                    alignItems: "center",
+                    padding: "14px 24px",
+                    fontSize: 18,
+                    borderTop: i ? "1px solid var(--md-outline-variant)" : undefined,
+                  }}
+                >
+                  <div className="truncate" style={{ fontWeight: 700 }}>
+                    {line.name}
+                  </div>
+                  <div style={NUM}>{line.view.tracked ? line.view.left + line.view.sold : "—"}</div>
+                  <div style={NUM}>{line.view.sold}</div>
+                  <div
+                    style={{
+                      ...NUM,
+                      fontWeight: 800,
+                      color: line.view.tracked && line.view.left < 0 ? "var(--md-error)" : undefined,
+                    }}
+                  >
+                    {line.view.tracked ? line.view.left : "—"}
+                  </div>
+                  <div className="truncate" style={stockTone(line)}>
+                    {stockNote(line) || "—"}
+                  </div>
+                </div>
+              ))}
+
+              <div
+                style={{
+                  ...STOCK_GRID,
+                  alignItems: "center",
+                  padding: "16px 24px",
+                  background: "var(--md-surface-container)",
+                  borderTop: "1px solid var(--md-outline-variant)",
+                  fontWeight: 800,
+                }}
+              >
+                <div>合计（{stats.stock.length} 件商品）</div>
+                <div style={NUM}>{totalsStock.bought}</div>
+                <div style={NUM}>{totalsStock.sold}</div>
+                <div style={{ ...NUM, color: totalsStock.left < 0 ? "var(--md-error)" : undefined }}>
+                  {totalsStock.left}
+                </div>
+                <div />
+              </div>
             </div>
           )}
         </section>

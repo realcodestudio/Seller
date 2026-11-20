@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>顾客屏</title>
+    <style>
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      html, body { margin: 0; height: 100%; }
+      body {
+        display: flex; flex-direction: column; gap: 18px;
+        padding: calc(22px + env(safe-area-inset-top)) 24px calc(22px + env(safe-area-inset-bottom));
+        background: #0f1013; color: #f2f3f7;
+        font-family: -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      }
+      header { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+      #activity { font-size: 36px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .pill { flex: none; font-size: 19px; font-weight: 700; padding: 10px 18px; border-radius: 999px; background: #23252c; color: #9aa1b2; }
+      .pill.open { background: #123a1e; color: #6fe59a; }
+      .pill.rest { background: #3d2a10; color: #f0b96a; }
+      .pill.end { background: #33363f; color: #a7adbd; }
+      #offline { display: none; text-align: center; font-size: 21px; font-weight: 700; color: #ffb1b1; background: #3b1616; border-radius: 18px; padding: 14px; }
+      #offline.show { display: block; }
+      #list { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; -webkit-overflow-scrolling: touch; }
+      .line { display: flex; align-items: baseline; gap: 18px; background: #191b21; border-radius: 22px; padding: 18px 24px; flex: none; }
+      .name { flex: 1 1 auto; min-width: 120px; font-size: 30px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .unit { flex: none; font-size: 21px; color: #98a0b1; white-space: nowrap; }
+      .strike { text-decoration: line-through; opacity: 0.6; margin-left: 8px; }
+      .qty { flex: none; min-width: 64px; text-align: right; font-size: 26px; font-weight: 800; color: #8fd3ff; font-variant-numeric: tabular-nums; }
+      .sum { flex: 0 1 auto; min-width: 104px; max-width: 40%; text-align: right; font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
+      .empty { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; text-align: center; color: #7f8695; font-size: 30px; font-weight: 700; }
+      /* 空车轮播：几张图叠在同一个盒子里，靠透明度交叉淡入，一次只亮一层 */
+      #stage { display: none; flex: 1 1 auto; min-height: 0; position: relative; overflow: hidden; border-radius: 28px; background: #000; }
+      #stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
+      #stage img.on { opacity: 1; }
+      body.promo #list, body.promo footer { display: none; }
+      body.promo #stage { display: block; }
+      /* 成交特效：彩带画在铺满整屏的画布上，中间压一块「谢谢惠顾」 */
+      #fx { display: none; position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9; }
+      body.fx #fx { display: block; }
+      #thanks {
+        display: none; position: fixed; left: 50%; top: 50%; z-index: 10; pointer-events: none;
+        transform: translate(-50%, -50%); text-align: center;
+        flex-direction: column; align-items: center; gap: 12px;
+        padding: 40px 64px; border-radius: 40px;
+        background: rgba(15, 16, 19, 0.86); box-shadow: 0 26px 80px rgba(0, 0, 0, 0.55);
+        transition: opacity 0.45s ease, transform 0.45s ease;
+      }
+      #thanks.on { display: flex; animation: thanks-in 420ms cubic-bezier(0.16, 1.2, 0.3, 1); }
+      #thanks.out { opacity: 0; transform: translate(-50%, -50%) scale(1.08); }
+      @keyframes thanks-in { from { opacity: 0; transform: translate(-50%, -50%) scale(0.6); } }
+      #thanks .icons { display: flex; align-items: center; justify-content: center; gap: 18px; }
+      #thanks .icons svg { width: 30px; height: 30px; fill: #ffd740; }
+      #thanks .icons svg.mid { width: 46px; height: 46px; fill: #ffe98a; }
+      #thanks .big { font-size: 76px; font-weight: 800; letter-spacing: 4px; }
+      #thanks .amt { font-size: 60px; font-weight: 800; color: #ff7300; font-variant-numeric: tabular-nums; }
+      #thanks .sub { font-size: 26px; font-weight: 700; color: #98a0b1; }
+      footer { flex: none; background: #191b21; border-radius: 28px; padding: 20px 24px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+      .meta { flex: 1 1 auto; min-width: 0; }
+      #count { font-size: 42px; color: #98a0b1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #tip { font-size: 17px; color: #767d8c; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .pay { flex: 0 1 auto; min-width: 132px; max-width: 62%; text-align: right; }
+      #total { font-size: 78px; font-weight: 800; line-height: 1.05; color: #ff7300; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; overflow: hidden; }
+      /* 整单优惠时把原价划掉，划掉一行才显示一行 */
+      #was { font-size: 28px; font-weight: 700; color: #98a0b1; text-decoration: line-through; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #was:empty { display: none; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div id="activity">Sellers B</div>
+      <div class="pill" id="status">连接中…</div>
+    </header>
+    <div id="offline">与Sellers活动断开，正在重试…</div>
+    <div id="list"><div class="empty">正在连接活动…</div></div>
+    <div id="stage"></div>
+    <footer>
+      <div class="meta">
+        <div id="count">合计 0 件</div>
+        <div id="tip">当面核对，谢谢惠顾</div>
+      </div>
+      <div class="pay">
+        <div id="was"></div>
+        <div id="total">¥0.00</div>
+      </div>
+    </footer>
+    <canvas id="fx"></canvas>
+    <div id="thanks">
+      <div class="icons">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.2 8.8L23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2z" /></svg>
+        <svg class="mid" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.2 8.8L23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2z" /></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.2 8.8L23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2z" /></svg>
+      </div>
+      <div class="big">谢谢惠顾</div>
+      <div class="amt" id="thanks-total">¥0.00</div>
+      <div class="sub" id="thanks-count">欢迎再来</div>
+    </div>
+    <script>
+      var POLL = 500;
+      /** 空车轮播的宣传图隔多久换一张，想快就改这个数 */
+      var PROMO_MS = 15000;
+      /** 成交彩带：一共播多久、中心爆多少片，嫌闹就调小 FX_BURST */
+      var FX_MS = 3000;
+      var FX_BURST = 160;
+      var FX_COLORS = ["#ff5252", "#ffd740", "#69f0ae", "#40c4ff", "#ff4081", "#e040fb", "#ffffff"];
+      /** 彩带形状：同一个名字多写几次就多出现几分 */
+      var FX_SHAPES = ["rect", "rect", "rect", "circle", "ribbon", "star", "spark"];
+      /** 慢慢往上飘的那几颗金星的颜色 */
+      var FX_GOLD = ["#ffd740", "#ffe98a", "#fff3c4"];
+      /** 列表一屏装不下就自己滚：速度是每秒钟多少像素，两头各停 SCROLL_HOLD 毫秒 */
+      var SCROLL_MS = 50;
+      var SCROLL_SPEED = 55;
+      var SCROLL_HOLD = 2200;
+      var version = 0;
+      var misses = 0;
+      var cartEmpty = true;
+      var promoKey = "";
+      var promoAt = 0;
+      var promoTimer = null;
+      var saleKey = null;
+      var parts = [];
+      var raf = 0;
+      var fxOut = null;
+      var fxStop = null;
+      var scrollTimer = 0;
+      var scrollPos = 0;
+      var scrollUp = false;
+      var scrollWait = 0;
+      var STATUS = { open: ["营业中", "open"], paused: ["休息中", "rest"], ended: ["已结束", "end"] };
+      var byId = function (id) { return document.getElementById(id); };
+      var money = function (n) { return "¥" + Number(n || 0).toFixed(2); };
+
+      function node(cls, text) {
+        var el = document.createElement("div");
+        el.className = cls;
+        el.textContent = text;
+        return el;
+      }
+
+      function lineNode(line) {
+        var row = document.createElement("div");
+        row.className = "line";
+        row.appendChild(node("name", line.name || ""));
+        var unit = node("unit", money(line.price) + " / 件");
+        if (line.once && line.listPrice) unit.appendChild(node("strike", money(line.listPrice)));
+        row.appendChild(unit);
+        row.appendChild(node("qty", "×" + (line.qty || 0)));
+        row.appendChild(node("sum", money(line.price * (line.qty || 0))));
+        return row;
+      }
+
+      // 宣传图各张叠在同一个盒子里，整套只在张数或标记变了时才重装
+      function buildStage(promo) {
+        var stage = byId("stage");
+        stage.textContent = "";
+        for (var i = 0; i < promo.n; i++) {
+          var img = document.createElement("img");
+          img.alt = "";
+          img.src = "/promo?i=" + i + "&t=" + promo.tag;
+          if (!i) img.className = "on";
+          stage.appendChild(img);
+        }
+        promoAt = 0;
+        if (promoTimer) clearInterval(promoTimer);
+        promoTimer = promo.n > 1 ? window.setInterval(stepStage, PROMO_MS) : null;
+      }
+
+      function stepStage() {
+        var images = byId("stage").children;
+        if (images.length < 2) return;
+        images[promoAt].className = "";
+        promoAt = (promoAt + 1) % images.length;
+        images[promoAt].className = "on";
+      }
+
+      function applyPromo(promo) {
+        var n = promo && promo.n ? promo.n : 0;
+        var key = n ? n + "-" + promo.tag : "";
+        if (key !== promoKey) {
+          promoKey = key;
+          if (n) buildStage(promo);
+          else {
+            byId("stage").textContent = "";
+            if (promoTimer) { clearInterval(promoTimer); promoTimer = null; }
+          }
+        }
+        syncStage();
+      }
+
+      /** 只有购物车空着又备了图才轮到宣传位，照常的时候还是列货物 */
+      function syncStage() {
+        document.body.classList.toggle("promo", cartEmpty && !!promoKey);
+      }
+
+      /** 成交那一刻：中间炸一把彩带，飘几颗金星，压一句「谢谢惠顾」 */
+      function boom(sale) {
+        var el = byId("thanks");
+        byId("thanks-total").textContent = money(sale.total);
+        byId("thanks-count").textContent = "这单 " + (sale.count || 0) + " 件 · 欢迎再来";
+        var dpr = window.devicePixelRatio || 1;
+        var canvas = byId("fx");
+        canvas.width = Math.round(window.innerWidth * dpr);
+        canvas.height = Math.round(window.innerHeight * dpr);
+        var cx = window.innerWidth / 2;
+        var cy = window.innerHeight * 0.42;
+        parts = [];
+        for (var i = 0; i < FX_BURST; i++) {
+          var a = Math.random() * Math.PI * 2;
+          var v = 5 + Math.random() * 14;
+          parts.push({
+            x: cx, y: cy,
+            vx: Math.cos(a) * v, vy: Math.sin(a) * v - 5,
+            w: 7 + Math.random() * 9, h: 9 + Math.random() * 13,
+            r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.34,
+            c: FX_COLORS[i % FX_COLORS.length], g: 0.36,
+            sh: FX_SHAPES[i % FX_SHAPES.length]
+          });
+        }
+        for (var k = 0; k < 14; k++) {
+          parts.push({
+            x: cx + (Math.random() - 0.5) * window.innerWidth * 0.7,
+            y: cy + (Math.random() - 0.5) * 80,
+            vx: (Math.random() - 0.5) * 2.4, vy: -1.2 - Math.random() * 1.8,
+            w: 13 + Math.random() * 17, h: 0,
+            r: (Math.random() - 0.5) * 0.4, vr: (Math.random() - 0.5) * 0.05,
+            c: FX_GOLD[k % FX_GOLD.length], g: 0.02,
+            sh: k % 2 ? "spark" : "star"
+          });
+        }
+        document.body.classList.add("fx");
+        el.className = "on";
+        if (fxOut) clearTimeout(fxOut);
+        if (fxStop) clearTimeout(fxStop);
+        fxOut = window.setTimeout(function () { el.className = "on out"; }, FX_MS - 450);
+        fxStop = window.setTimeout(hush, FX_MS);
+        if (!raf) raf = window.requestAnimationFrame(step);
+      }
+
+      function hush() {
+        document.body.classList.remove("fx");
+        byId("thanks").className = "";
+        if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
+        parts = [];
+      }
+
+      /** 尖角星：spikes 个角，内径取外径的 inner 倍 */
+      function star(ctx, r, spikes, inner) {
+        ctx.beginPath();
+        for (var i = 0; i < spikes * 2; i++) {
+          var rad = i % 2 ? r * inner : r;
+          var a = (Math.PI / spikes) * i - Math.PI / 2;
+          if (i) ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+          else ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawPart(ctx, p) {
+        var r = p.w / 2;
+        ctx.fillStyle = p.c;
+        if (p.sh === "circle") {
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.sh === "ribbon") {
+          // 飘带是描出来的弧线，比实心方块更像纸屑
+          ctx.strokeStyle = p.c;
+          ctx.lineWidth = Math.max(3, r * 0.7);
+          ctx.beginPath();
+          ctx.moveTo(-p.h / 2, 0);
+          ctx.quadraticCurveTo(0, -p.h / 2, p.h / 2, 0);
+          ctx.stroke();
+        } else if (p.sh === "star") {
+          star(ctx, r, 5, 0.45);
+        } else if (p.sh === "spark") {
+          star(ctx, r, 4, 0.3);
+        } else {
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        }
+      }
+
+      function step() {
+        raf = 0;
+        var canvas = byId("fx");
+        var ctx = canvas.getContext("2d");
+        if (!ctx || !parts.length) return;
+        var dpr = window.devicePixelRatio || 1;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (var i = 0; i < parts.length; i++) {
+          var p = parts[i];
+          p.vy += p.g;
+          p.vx *= 0.992;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.r += p.vr;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.r);
+          drawPart(ctx, p);
+          ctx.restore();
+        }
+        // 特效一停就不再续帧，画布留着下次 clearRect 清干净
+        if (document.body.classList.contains("fx")) raf = window.requestAnimationFrame(step);
+      }
+
+      function stopScroll() {
+        if (scrollTimer) {
+          window.clearInterval(scrollTimer);
+          scrollTimer = 0;
+        }
+      }
+
+      function stepScroll() {
+        var el = byId("list");
+        var max = el.scrollHeight - el.clientHeight;
+        // 结账完把货清掉、或者退出宣传图之后列表变矮了，就不用再滚
+        if (max <= 2) {
+          stopScroll();
+          el.scrollTop = 0;
+          return;
+        }
+        if (scrollWait > 0) {
+          scrollWait -= SCROLL_MS;
+          return;
+        }
+        scrollPos += (scrollUp ? -1 : 1) * (SCROLL_SPEED * SCROLL_MS) / 1000;
+        if (scrollPos >= max) {
+          scrollPos = max;
+          scrollUp = true;
+          scrollWait = SCROLL_HOLD;
+        } else if (scrollPos <= 0) {
+          scrollPos = 0;
+          scrollUp = false;
+          scrollWait = SCROLL_HOLD;
+        }
+        // 位置自己攒着小数，平板把 scrollTop 抹成整数也不会滚不动
+        el.scrollTop = scrollPos;
+      }
+
+      /** 购物车每重画一次都从头开始，够长才挂上定时器，短了就摘掉 */
+      function syncScroll() {
+        stopScroll();
+        var el = byId("list");
+        scrollPos = 0;
+        el.scrollTop = 0;
+        if (el.scrollHeight - el.clientHeight <= 2) return;
+        scrollUp = false;
+        scrollWait = SCROLL_HOLD;
+        scrollTimer = window.setInterval(stepScroll, SCROLL_MS);
+      }
+
+      function paint(p) {
+        byId("activity").textContent = p.activity || "顾客屏";
+        var s = STATUS[p.status] || STATUS.open;
+        var pill = byId("status");
+        pill.textContent = s[0];
+        pill.className = "pill " + s[1];
+        var list = byId("list");
+        list.textContent = "";
+        var lines = p.lines || [];
+        cartEmpty = !lines.length;
+        if (!lines.length) {
+          list.appendChild(node("empty", "购物车是空的。"));
+        } else {
+          for (var i = 0; i < lines.length; i++) list.appendChild(lineNode(lines[i]));
+        }
+        byId("count").textContent =
+          "合计 " +
+          (p.count || 0) +
+          " 件" +
+          (p.disc ? " · " + p.disc.label + " 减 " + money(p.disc.off) : "");
+        byId("was").textContent = p.disc ? money(p.disc.base) : "";
+        byId("total").textContent = money(p.total);
+        // 只有认出是新成交那一单才放彩带：平板刚连上的第一帧只记标记，不补放一遍
+        if (saleKey !== null && p.sale && p.sale.key !== saleKey) boom(p.sale);
+        if (p.sale) saleKey = p.sale.key;
+        syncStage();
+        syncScroll();
+      }
+
+      function markOffline() {
+        byId("offline").className = "show";
+        byId("status").className = "pill";
+        byId("status").textContent = "已断开";
+      }
+
+      function markOnline() {
+        byId("offline").className = "";
+      }
+
+      async function tick() {
+        try {
+          var r = await fetch("/state?v=" + version, { cache: "no-store" });
+          if (!r.ok) throw new Error("http " + r.status);
+          var j = await r.json();
+          misses = 0;
+          markOnline();
+          // 换宣传图不动购物车版本号，所以 unchanged 那次也要先把图的张数标记收下
+          if (j.promo) applyPromo(j.promo);
+          if (j.unchanged) return;
+          if (typeof j.v === "number") version = j.v;
+          if (j.payload) paint(j.payload);
+          else byId("status").textContent = "等待收银机";
+        } catch (e) {
+          misses++;
+          if (misses >= 3) markOffline();
+        }
+      }
+
+      setInterval(tick, POLL);
+      tick();
+      // 平板转个方向后列表高度变了，光靠购物车重画可能不会重新挂上滚动
+      window.addEventListener("resize", syncScroll);
+    </script>
+  </body>
+</html>

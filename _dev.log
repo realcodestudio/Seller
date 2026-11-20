@@ -1,0 +1,353 @@
+
+> sellers@0.1.0 dev
+> next dev
+
+   ▲ Next.js 15.5.29
+   - Local:        http://localhost:3000
+   - Network:      http://10.0.0.218:3000
+
+ ✓ Starting...
+ ✓ Ready in 7.4s
+ ○ Compiling / ...
+ ✓ Compiled / in 3.6s (689 modules)
+ GET / 200 in 6604ms
+ GET / 200 in 173ms
+ ○ Compiling /sale/[id] ...
+ ✓ Compiled /sale/[id] in 2.6s (867 modules)
+ GET /sale/mw6aorb5f4d7s4 200 in 4335ms
+ GET /sale/mw6aorb5f4d7s4 200 in 180ms
+ GET /sale/mw6aorb5f4d7s4 200 in 75ms
+ ✓ Compiled in 1349ms (867 modules)
+ GET /sale/mw6aorb5f4d7s4 200 in 346ms
+ ✓ Compiled in 655ms (867 modules)
+ GET /sale/mw6aorb5f4d7s4 200 in 293ms
+ GET / 200 in 317ms
+ GET / 200 in 43ms
+ ✓ Compiled in 856ms (853 modules)
+ GET / 200 in 190ms
+ ○ Compiling /zz-mask-harness ...
+ ✓ Compiled /zz-mask-harness in 600ms (860 modules)
+ GET /zz-mask-harness 200 in 943ms
+ ✓ Compiled in 709ms (874 modules)
+ GET /zz-mask-harness 200 in 216ms
+ ✓ Compiled in 423ms (874 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /zz-mask-harness 200 in 323ms
+ ✓ Compiled in 442ms (874 modules)
+ GET /zz-mask-harness 200 in 127ms
+ ✓ Compiled in 436ms (874 modules)
+ GET /zz-mask-harness 200 in 126ms
+ ✓ Compiled in 545ms (874 modules)
+ GET /zz-mask-harness 200 in 194ms
+ ✓ Compiled in 724ms (874 modules)
+ GET /zz-mask-harness 200 in 111ms
+ GET /zz-mask-harness 200 in 190ms
+ ○ Compiling /_not-found ...
+ ✓ Compiled /_not-found in 1655ms (858 modules)
+ GET /zz-mask-harness 404 in 1650ms
+ GET /zz-mask-harness 404 in 53ms
+ GET /zz-mask-harness 404 in 221ms
+ GET / 200 in 177ms
+ GET /sale/mw6aorb5f4d7s4 200 in 156ms
+ GET / 200 in 25ms
+ GET /sale/mw51uphv3xcujz 200 in 103ms
+ ✓ Compiled in 2.2s (867 modules)
+ GET /sale/mw51uphv3xcujz 200 in 290ms
+ ✓ Compiled in 175ms (364 modules)
+ GET /sale/mw51uphv3xcujz 200 in 144ms
+ ✓ Compiled in 927ms (867 modules)
+ GET /sale/mw51uphv3xcujz 200 in 273ms
+ GET / 200 in 49ms
+ GET /sale/mw51uphv3xcujz 200 in 102ms
+ ✓ Compiled in 952ms (867 modules)
+ GET /sale/mw51uphv3xcujz 200 in 205ms
+ GET / 200 in 51ms
+ GET /sale/mw51uphv3xcujz 200 in 105ms
+ ✓ Compiled in 701ms (867 modules)
+ GET /sale/mw51uphv3xcujz 200 in 193ms
+ ✓ Compiled in 573ms (867 modules)
+ GET /sale/mw51uphv3xcujz 200 in 165ms
+ ✓ Compiled in 533ms (867 modules)
+ GET /sale/mw51uphv3xcujz 200 in 239ms
+ ✓ Compiled in 442ms (867 modules)
+ GET /sale/mw51uphv3xcujz 200 in 203ms
+ ✓ Compiled in 557ms (867 modules)
+ GET /sale/mw51uphv3xcujz 200 in 207ms
+ ✓ Compiled in 847ms (869 modules)
+ GET /sale/mw51uphv3xcujz 200 in 235ms
+ ✓ Compiled in 905ms (869 modules)
+ GET /sale/mw51uphv3xcujz 200 in 387ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 665ms (869 modules)
+ GET /sale/mw51uphv3xcujz 200 in 798ms
+ GET / 200 in 68ms
+ GET /sale/mw51uphv3xcujz 200 in 108ms
+ ✓ Compiled in 1314ms (869 modules)
+ GET /sale/mw51uphv3xcujz 200 in 262ms
+ ✓ Compiled in 783ms (869 modules)
+ GET /sale/mw51uphv3xcujz 200 in 315ms
+ ✓ Compiled in 952ms (869 modules)
+ GET /sale/mw51uphv3xcujz 200 in 253ms
+ ✓ Compiled in 519ms (869 modules)
+ GET /sale/mw51uphv3xcujz 200 in 229ms
+ GET /sale/mw51uphv3xcujz 200 in 379ms
+ ✓ Compiled in 414ms (365 modules)
+ ✓ Compiled in 283ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 372ms
+ GET /sale/mw51uphv3xcujz 200 in 55ms
+ ✓ Compiled in 359ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 173ms
+ ✓ Compiled in 187ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 139ms
+ ✓ Compiled in 204ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 161ms
+ ✓ Compiled in 801ms (869 modules)
+ GET /sale/mw51uphv3xcujz 200 in 379ms
+ ✓ Compiled in 287ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 147ms
+ ✓ Compiled in 329ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 209ms
+ ✓ Compiled in 232ms (365 modules)
+ ✓ Compiled in 493ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 634ms
+ GET /sale/mw51uphv3xcujz 200 in 58ms
+ ✓ Compiled in 231ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 61ms
+ ✓ Compiled in 162ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 127ms
+ ✓ Compiled in 161ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 141ms
+ ✓ Compiled in 207ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 80ms
+ ✓ Compiled in 189ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 924ms
+ ✓ Compiled in 841ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 72ms
+ ✓ Compiled in 178ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 236ms
+ ✓ Compiled in 248ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 65ms
+ ✓ Compiled in 624ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 148ms
+ ✓ Compiled in 198ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 75ms
+ ✓ Compiled in 294ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 99ms
+ ✓ Compiled in 235ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 252ms
+ ✓ Compiled in 280ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 485ms
+ ✓ Compiled in 469ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 81ms
+ ✓ Compiled in 288ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 212ms
+ ✓ Compiled in 356ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 322ms
+ ✓ Compiled in 350ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 247ms
+ ✓ Compiled in 261ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 183ms
+ ✓ Compiled in 178ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 165ms
+ ✓ Compiled in 232ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 185ms
+ ✓ Compiled in 287ms (365 modules)
+ ✓ Compiled in 418ms (365 modules)
+ GET /sale/mw51uphv3xcujz 200 in 381ms
+ GET /sale/mw51uphv3xcujz 200 in 75ms
+ ✓ Compiled in 1537ms (869 modules)
+ GET /sale/mw51uphv3xcujz 200 in 298ms
+ ✓ Compiled in 544ms (869 modules)
+ GET /sale/mw51uphv3xcujz 200 in 366ms
+ ✓ Compiled in 779ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 220ms
+ ✓ Compiled in 669ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 305ms
+ ✓ Compiled in 716ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 280ms
+ ✓ Compiled in 537ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 251ms
+ ✓ Compiled in 604ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 260ms
+ ✓ Compiled in 859ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 249ms
+ ✓ Compiled in 814ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 239ms
+ ✓ Compiled in 488ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 238ms
+ ✓ Compiled in 1164ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 210ms
+ ✓ Compiled in 429ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 196ms
+ ✓ Compiled in 424ms (884 modules)
+ GET /sale/mw51uphv3xcujz 200 in 237ms
+ ✓ Compiled in 667ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 220ms
+ ✓ Compiled in 1203ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 317ms
+ ✓ Compiled in 688ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 210ms
+ ✓ Compiled in 534ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 203ms
+ ✓ Compiled in 769ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 204ms
+ ✓ Compiled in 623ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 211ms
+ ✓ Compiled in 702ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 209ms
+ ✓ Compiled in 856ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 256ms
+ ✓ Compiled in 389ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 185ms
+ ✓ Compiled in 469ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 176ms
+ ✓ Compiled in 372ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 177ms
+ ✓ Compiled in 500ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 181ms
+ ✓ Compiled in 1015ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 275ms
+ ✓ Compiled in 493ms (884 modules)
+ GET /sale/mw51uphv3xcujz 200 in 204ms
+ ✓ Compiled in 506ms (871 modules)
+ GET /sale/mw51uphv3xcujz 200 in 161ms
+ GET /sale/mw51uphv3xcujz 200 in 456ms
+ GET /sale/mw51uphv3xcujz 200 in 150ms
+ GET /sale/mw51uphv3xcujz?probe=1 200 in 177ms
+ ✓ Compiled in 1320ms (871 modules)
+ GET /sale/mw51uphv3xcujz?probe=1 200 in 361ms
+ ⚠ ./src/components/BackgroundLayer.tsx
+Attempted import error: 'sampleAccent' is not exported from '@/lib/theme' (imported as 'sampleAccent').
+
+Import trace for requested module:
+./src/components/BackgroundLayer.tsx
+./src/components/SettingsProvider.tsx
+
+./src/components/BackgroundLayer.tsx
+Attempted import error: 'sampleAccent' is not exported from '@/lib/theme' (imported as 'sampleAccent').
+
+Import trace for requested module:
+./src/components/BackgroundLayer.tsx
+./src/components/SettingsProvider.tsx
+ GET /sale/mw51uphv3xcujz?probe=1 200 in 231ms
+ ⚠ ./src/components/BackgroundLayer.tsx
+Attempted import error: 'sampleAccent' is not exported from '@/lib/theme' (imported as 'sampleAccent').
+
+Import trace for requested module:
+./src/components/BackgroundLayer.tsx
+./src/components/SettingsProvider.tsx
+
+./src/components/BackgroundLayer.tsx
+Attempted import error: 'sampleAccent' is not exported from '@/lib/theme' (imported as 'sampleAccent').
+
+Import trace for requested module:
+./src/components/BackgroundLayer.tsx
+./src/components/SettingsProvider.tsx
+ GET /sale/mw51uphv3xcujz?probe=1 200 in 258ms
+ ⚠ ./src/components/BackgroundLayer.tsx
+Attempted import error: 'sampleAccent' is not exported from '@/lib/theme' (imported as 'sampleAccent').
+
+Import trace for requested module:
+./src/components/BackgroundLayer.tsx
+./src/components/SettingsProvider.tsx
+
+./src/components/BackgroundLayer.tsx
+Attempted import error: 'sampleAccent' is not exported from '@/lib/theme' (imported as 'sampleAccent').
+
+Import trace for requested module:
+./src/components/BackgroundLayer.tsx
+./src/components/SettingsProvider.tsx
+ GET /sale/mw51uphv3xcujz?probe=1 200 in 216ms
+ ⚠ ./src/components/BackgroundLayer.tsx
+Attempted import error: 'sampleAccent' is not exported from '@/lib/theme' (imported as 'sampleAccent').
+
+Import trace for requested module:
+./src/components/BackgroundLayer.tsx
+./src/components/SettingsProvider.tsx
+
+./src/components/BackgroundLayer.tsx
+Attempted import error: 'sampleAccent' is not exported from '@/lib/theme' (imported as 'sampleAccent').
+
+Import trace for requested module:
+./src/components/BackgroundLayer.tsx
+./src/components/SettingsProvider.tsx
+ GET /sale/mw51uphv3xcujz?probe=1 200 in 259ms
+ ⚠ ./src/components/BackgroundLayer.tsx
+Attempted import error: 'sampleAccent' is not exported from '@/lib/theme' (imported as 'sampleAccent').
+
+Import trace for requested module:
+./src/components/BackgroundLayer.tsx
+./src/components/SettingsProvider.tsx
+
+./src/components/BackgroundLayer.tsx
+Attempted import error: 'sampleAccent' is not exported from '@/lib/theme' (imported as 'sampleAccent').
+
+Import trace for requested module:
+./src/components/BackgroundLayer.tsx
+./src/components/SettingsProvider.tsx
+ GET /sale/mw51uphv3xcujz?probe=1 200 in 275ms
+ ⚠ ./src/components/BackgroundLayer.tsx
+Attempted import error: 'sampleAccent' is not exported from '@/lib/theme' (imported as 'sampleAccent').
+
+Import trace for requested module:
+./src/components/BackgroundLayer.tsx
+./src/components/SettingsProvider.tsx
+
+./src/components/BackgroundLayer.tsx
+Attempted import error: 'sampleAccent' is not exported from '@/lib/theme' (imported as 'sampleAccent').
+
+Import trace for requested module:
+./src/components/BackgroundLayer.tsx
+./src/components/SettingsProvider.tsx
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /sale/mw51uphv3xcujz?probe=1 200 in 304ms
+ ⨯ ReferenceError: setSampled is not defined
+    at SettingsProvider (src\components\SettingsProvider.tsx:67:59)
+  65 |     <SettingsContext.Provider value={value}>
+  66 |       <div className={settings.backgroundEnabled ? "has-bg" : undefined}>
+> 67 |         <BackgroundLayer onStatus={setBgStatus} onAccent={setSampled} />
+     |                                                           ^
+  68 |         {children}
+  69 |       </div>
+  70 |     </SettingsContext.Provider> {
+  digest: '2200607842'
+}
+ GET /sale/mw51uphv3xcujz?probe=1 500 in 390ms
+ ⚠ ./src/components/BackgroundLayer.tsx
+Attempted import error: 'sampleAccent' is not exported from '@/lib/theme' (imported as 'sampleAccent').
+
+Import trace for requested module:
+./src/components/BackgroundLayer.tsx
+./src/components/SettingsProvider.tsx
+
+./src/components/BackgroundLayer.tsx
+Attempted import error: 'sampleAccent' is not exported from '@/lib/theme' (imported as 'sampleAccent').
+
+Import trace for requested module:
+./src/components/BackgroundLayer.tsx
+./src/components/SettingsProvider.tsx
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /sale/mw51uphv3xcujz?probe=1 200 in 370ms
+ ✓ Compiled in 329ms (871 modules)
+ GET /sale/mw51uphv3xcujz?probe=1 200 in 234ms
+ ✓ Compiled in 1310ms (871 modules)
+ GET /sale/mw51uphv3xcujz?probe=1 200 in 361ms
+ ✓ Compiled in 866ms (871 modules)
+ GET /sale/mw51uphv3xcujz?probe=1 200 in 184ms
+ ✓ Compiled in 408ms (871 modules)
+ GET /sale/mw51uphv3xcujz?probe=1 200 in 205ms
+ ✓ Compiled in 728ms (884 modules)
+ GET /sale/mw51uphv3xcujz?probe=1 200 in 289ms
+ ✓ Compiled in 178ms (366 modules)
+ GET /sale/mw51uphv3xcujz?probe=1 200 in 130ms
+ GET / 200 in 51ms
+ GET /sale/mw5zinyv2zs7k6 200 in 110ms
+ GET / 200 in 47ms
+ GET /sale/mw51uphv3xcujz 200 in 102ms
+ GET / 200 in 218ms
+ GET /sale/mw51uphv3xcujz 200 in 97ms
+ GET / 200 in 37ms
+ GET /sale/mw51uphv3xcujz 200 in 89ms
+ GET / 200 in 40ms
+ GET /sale/mw5zinyv2zs7k6 200 in 87ms
+ GET / 200 in 42ms

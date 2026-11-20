@@ -30,7 +30,7 @@ export default function ImageField({ value, name, onChange, compact }: Props) {
       return;
     }
     if (file.size > MAX_BYTES) {
-      setError(`图片约 ${Math.round(file.size / 1024 / 1024)}MB，请选 12MB 以内的`);
+      setError(`图片约 ${Math.round(file.size / 1024 / 1024)}MB，上限 12MB`);
       return;
     }
     const reader = new FileReader();
@@ -38,7 +38,7 @@ export default function ImageField({ value, name, onChange, compact }: Props) {
       setError("");
       setSrc(String(reader.result));
     };
-    reader.onerror = () => setError("图片读取失败，换一张试试");
+    reader.onerror = () => setError("图片读取失败");
     reader.readAsDataURL(file);
   };
 

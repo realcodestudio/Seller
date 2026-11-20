@@ -13,7 +13,7 @@ interface Props {
   open: boolean;
   activities: Activity[];
   onClose: () => void;
-  onImport: (preset: PresetData, mode: "overwrite" | "fresh") => void;
+  onImport: (preset: PresetData, mode: "overwrite" | "fresh") => void | Promise<void>;
 }
 
 /** 从导出的 JSON 预设还原一场活动：先读文件、看清内容，再决定覆盖还是另起一场 */
@@ -110,7 +110,7 @@ export default function PresetImportDialog({ open, activities, onClose, onImport
         <div style={{ display: "grid", placeItems: "center", padding: "18px 0 8px", gap: 12 }}>
           <FileJson size={54} strokeWidth={1.6} style={{ opacity: 0.5 }} />
           <div className="muted" style={{ textAlign: "center", maxWidth: 380 }}>
-            ZIP 预设包是留档用的，图片已经拆成单独文件；要还原请先选 JSON 那一份。
+            ZIP 包的图片是单独文件，不能直接还原，要用 JSON 预设。
           </div>
           <Tile
             icon={FolderOpen}
@@ -156,6 +156,30 @@ export default function PresetImportDialog({ open, activities, onClose, onImport
                 ? `${preset.activity.products.filter((p) => p.basePrice).length} 件已打折`
                 : "全部原价",
             },
+            {
+              label: "分类",
+              value: counts.categories ? `${counts.categories} 个分类` : "全部未分类",
+            },
+            {
+              label: "进货件数",
+              value: counts.stocked
+                ? `${counts.stocked} 件货物计库存`
+                : "全部不计库存",
+            },
+            {
+              label: "活动图",
+              value: `头图 ${counts.covers} 张 · 宣传图 ${counts.promos} 张`,
+            },
+            {
+              label: "订单核对",
+              value: `已核 ${counts.audited} 笔 · 支付单号 ${counts.payNos} 笔 · 备注 ${counts.noted} 笔`,
+            },
+            {
+              label: "整单优惠",
+              value: counts.discs
+                ? `${counts.discs} 笔 · 减 ${yuan(counts.knocked)}`
+                : "没有优惠",
+            },
           ].map((fact) => (
             <div
               key={fact.label}
@@ -186,26 +210,26 @@ export default function PresetImportDialog({ open, activities, onClose, onImport
             >
               <TriangleAlert size={24} />
               <span>
-                本机已有同一场「{clash.name}」（{clash.products.length} 商品）。覆盖会用它替换现有商品表和这场的售出记录。
+                本机已有同名活动「{clash.name}」（{clash.products.length} 件商品）。覆盖会替换其商品与售出记录。
               </span>
             </div>
           )}
 
           {preset.patched > 0 && (
             <div className="muted" style={{ gridColumn: "1 / -1" }}>
-              有 {preset.patched} 处字段缺失或不是数字，已按 0 / 默认值补齐，请导入后核对价格。
+              {preset.patched} 处字段缺失或非数字，已按默认值补齐，导入后核对价格。
             </div>
           )}
 
           {preset.bytes > 4 * 1024 * 1024 && (
             <div className="muted" style={{ gridColumn: "1 / -1" }}>
-              文件 {presetSizeLabel(preset.bytes)}，图片是内嵌的，浏览器可能存不下；存不下时会有提示。
+              文件 {presetSizeLabel(preset.bytes)}，图片内嵌，可能超出本机存储上限。
             </div>
           )}
 
           <div style={{ gridColumn: "1 / -1" }}>
             <button className="btn btn-text" onClick={() => input.current?.click()}>
-              换个文件
+              重新选择
             </button>
           </div>
         </div>

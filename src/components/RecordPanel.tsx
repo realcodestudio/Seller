@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, Download, Trash2, X } from "lucide-react";
+import { Check, ChevronDown, ChevronUp, Download, ScrollText, Trash2, X } from "lucide-react";
 import Tile from "./Tile";
 import type { SaleRecord } from "@/lib/types";
-import { PAYMENT_LABELS } from "@/lib/types";
+import { PAYMENT_BADGES, PAYMENT_LABELS } from "@/lib/types";
 import { formatTime, yuan } from "@/lib/storage";
 
 interface Props {
@@ -12,6 +12,55 @@ interface Props {
   activityName: string;
   onDelete: (id: string) => void;
   onExport: () => void;
+  /** 审计模式：每笔给 ✓/✗ 核对按钮，并可改支付单号与备注 */
+  audit?: boolean;
+  onUpdate?: (id: string, changes: Partial<SaleRecord>) => void;
+  /** 传入后记录区自己就有一枚审计开关，不用等休息屏保 */
+  onToggleAudit?: () => void;
+  /** 收起时只留一条摘要栏，把高度还给货架 */
+  collapsed?: boolean;
+  onToggleCollapsed?: () => void;
+}
+
+type DraftKey = "payNo" | "note";
+
+function DraftField({
+  label,
+  placeholder,
+  ariaLabel,
+  value,
+  onDraft,
+  onCommit,
+}: {
+  label: string;
+  placeholder: string;
+  ariaLabel: string;
+  value: string;
+  onDraft: (text: string) => void;
+  onCommit: () => void;
+}) {
+  return (
+    <div className="flex items-center gap-3" style={{ padding: "12px 4px 0" }}>
+      <span className="muted t-label" style={{ flex: "none" }}>
+        {label}
+      </span>
+      <input
+        className="field"
+        style={{ flex: 1, minHeight: 44 }}
+        placeholder={placeholder}
+        aria-label={ariaLabel}
+        value={value}
+        onChange={(e) => onDraft(e.target.value)}
+        onBlur={onCommit}
+        onKeyDown={(e) => {
+          if (e.key !== "Enter") return;
+          e.preventDefault();
+          onCommit();
+          e.currentTarget.blur();
+        }}
+      />
+    </div>
+  );
 }
 
 export default function RecordPanel({
@@ -19,10 +68,65 @@ export default function RecordPanel({
   activityName,
   onDelete,
   onExport,
+  audit,
+  onUpdate,
+  onToggleAudit,
+  collapsed,
+  onToggleCollapsed,
 }: Props) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [confirmId, setConfirmId] = useState<string | null>(null);
+  /** 逐字提交会把一次改动拆成几十次写盘，先攒在本地，失焦或回车再交 */
+  const [drafts, setDrafts] = useState<Record<DraftKey, Record<string, string>>>({
+    payNo: {},
+    note: {},
+  });
   const total = records.reduce((sum, r) => sum + r.total, 0);
+  const checked = records.reduce((sum, r) => sum + (r.audit ? 1 : 0), 0);
+  const bad = records.reduce((sum, r) => sum + (r.audit === "bad" ? 1 : 0), 0);
+
+  const commitField = (r: SaleRecord, key: DraftKey) => {
+    const raw = drafts[key][r.id];
+    if (raw === undefined) return;
+    const next = raw.trim();
+    if (next === (r[key] ?? "")) return;
+    onUpdate?.(r.id, { [key]: next || undefined } as Partial<SaleRecord>);
+  };
+
+  const setAudit = (r: SaleRecord, value: "ok" | "bad") =>
+    onUpdate?.(r.id, { audit: r.audit === value ? undefined : value });
+
+  if (collapsed) {
+    return (
+      <section
+        className="card"
+        style={{ flex: "none", cursor: "pointer" }}
+        onClick={onToggleCollapsed}
+      >
+        <div
+          className="card-head"
+          style={{ padding: "10px 16px 10px 20px", gap: 16 }}
+        >
+          <div className="flex items-center gap-3" style={{ minWidth: 0, flex: 1 }}>
+            <span className="t-title" style={{ flex: "none" }}>
+              记录
+            </span>
+            <span className="muted truncate">
+              共 {records.length} 笔 · 营业额 {yuan(total)}
+              {audit && records.length > 0 && ` · 待核 ${records.length - checked}`}
+            </span>
+          </div>
+          <span
+            className="icon-btn"
+            style={{ flex: "none", pointerEvents: "none", background: "transparent" }}
+            aria-hidden
+          >
+            <ChevronUp size={26} strokeWidth={2.4} />
+          </span>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="card flex-[2]">
@@ -31,15 +135,38 @@ export default function RecordPanel({
           <div className="t-display">记录</div>
           <div className="t-body">
             {activityName} · 共 {records.length} 笔 · 营业额 {yuan(total)}
+            {audit &&
+              records.length > 0 &&
+              ` · 已核对 ${checked} · 异常 ${bad} · 待核 ${records.length - checked}`}
           </div>
         </div>
-        <Tile
-          icon={Download}
-          label="导出"
-          tone="neutral"
-          disabled={records.length === 0}
-          onClick={onExport}
-        />
+        <div className="flex items-center gap-3">
+          {onToggleCollapsed && (
+            <Tile
+              icon={ChevronDown}
+              label="收起"
+              tone="neutral"
+              iconOnly
+              title="收起记录，让出货架高度"
+              onClick={onToggleCollapsed}
+            />
+          )}
+          {onToggleAudit && (
+            <Tile
+              icon={ScrollText}
+              label={audit ? "退出审计" : "审计"}
+              tone={audit ? "primary" : "neutral"}
+              onClick={onToggleAudit}
+            />
+          )}
+          <Tile
+            icon={Download}
+            label="导出"
+            tone="neutral"
+            disabled={records.length === 0}
+            onClick={onExport}
+          />
+        </div>
       </div>
 
       <div className="card-body">
@@ -65,10 +192,11 @@ export default function RecordPanel({
                     }}
                   >
                     <span
-                      className="badge badge-soft"
+                      className={`badge ${PAYMENT_BADGES[r.payment]}`}
                       style={{
                         height: 34,
                         minWidth: 62,
+                        padding: "0 12px",
                         fontSize: 14,
                         fontWeight: 700,
                       }}
@@ -85,6 +213,32 @@ export default function RecordPanel({
                           .map((l) => `${l.name} ${yuan(l.price)}×${l.qty}`)
                           .join("，")}
                       </div>
+                      {r.cash && (
+                        <div
+                          className="muted"
+                          style={{
+                            fontWeight: 650,
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          收款 {yuan(r.cash.given)} · 找零 {yuan(r.cash.change)}
+                        </div>
+                      )}
+                      {r.disc && (
+                        <div
+                          className="muted"
+                          style={{
+                            fontWeight: 650,
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          {r.disc.label} 减 {yuan(r.disc.off)}
+                        </div>
+                      )}
                       {r.note && (
                         <div
                           className="muted"
@@ -100,6 +254,58 @@ export default function RecordPanel({
                       )}
                     </div>
                     <div className="t-price">{yuan(r.total)}</div>
+                    {audit && (
+                      <>
+                        <button
+                          className="icon-btn"
+                          style={
+                            r.audit === "ok"
+                              ? {
+                                  background: "var(--md-success-container)",
+                                  color: "var(--md-success)",
+                                }
+                              : undefined
+                          }
+                          title={
+                            r.audit === "ok" ? "已核对无误，再点取消" : "核对无误"
+                          }
+                          aria-label={
+                            r.audit === "ok"
+                              ? `取消 ${r.orderNo} 的核对结果`
+                              : `把 ${r.orderNo} 标记为核对无误`
+                          }
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setAudit(r, "ok");
+                          }}
+                        >
+                          <Check size={24} strokeWidth={2.6} />
+                        </button>
+                        <button
+                          className="icon-btn"
+                          style={
+                            r.audit === "bad"
+                              ? {
+                                  background: "var(--md-error-container)",
+                                  color: "var(--md-error)",
+                                }
+                              : undefined
+                          }
+                          title={r.audit === "bad" ? "已标记异常，再点取消" : "标记异常"}
+                          aria-label={
+                            r.audit === "bad"
+                              ? `取消 ${r.orderNo} 的异常标记`
+                              : `把 ${r.orderNo} 标记为异常`
+                          }
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setAudit(r, "bad");
+                          }}
+                        >
+                          <X size={24} strokeWidth={2.6} />
+                        </button>
+                      </>
+                    )}
                     <span
                       className="icon-btn"
                       style={{
@@ -115,7 +321,7 @@ export default function RecordPanel({
 
                   <div
                     style={{
-                      maxHeight: open ? 560 : 0,
+                      maxHeight: open ? (audit ? 780 : 560) : 0,
                       opacity: open ? 1 : 0,
                       overflow: "hidden",
                       transition:
@@ -197,6 +403,28 @@ export default function RecordPanel({
                           </div>
                         ))}
 
+                        {r.disc && (
+                          <div className="contents">
+                            <span
+                              className="muted"
+                              style={{ gridColumn: "1 / 4", fontSize: 14 }}
+                            >
+                              整单优惠 · {r.disc.label}（原价 {yuan(r.disc.base)}）
+                            </span>
+                            <span
+                              style={{
+                                textAlign: "right",
+                                fontSize: 14,
+                                fontWeight: 700,
+                                color: "var(--md-error)",
+                                fontVariantNumeric: "tabular-nums",
+                              }}
+                            >
+                              −{yuan(r.disc.off)}
+                            </span>
+                          </div>
+                        )}
+
                         <div className="divider" style={{ gridColumn: "1 / -1" }} />
 
                         <span className="t-label" style={{ gridColumn: "1 / 4" }}>
@@ -213,6 +441,37 @@ export default function RecordPanel({
                         </span>
                       </div>
                     </div>
+
+                    {audit && (
+                      <>
+                        <DraftField
+                          label="支付单号"
+                          placeholder="微信/支付宝交易单号，可留空"
+                          ariaLabel={`填写 ${r.orderNo} 的支付平台交易单号`}
+                          value={drafts.payNo[r.id] ?? r.payNo ?? ""}
+                          onDraft={(text) =>
+                            setDrafts((prev) => ({
+                              ...prev,
+                              payNo: { ...prev.payNo, [r.id]: text },
+                            }))
+                          }
+                          onCommit={() => commitField(r, "payNo")}
+                        />
+                        <DraftField
+                          label="备注"
+                          placeholder="本笔备注"
+                          ariaLabel={`修改 ${r.orderNo} 的备注`}
+                          value={drafts.note[r.id] ?? r.note ?? ""}
+                          onDraft={(text) =>
+                            setDrafts((prev) => ({
+                              ...prev,
+                              note: { ...prev.note, [r.id]: text },
+                            }))
+                          }
+                          onCommit={() => commitField(r, "note")}
+                        />
+                      </>
+                    )}
 
                     <div
                       className="flex items-center gap-3"

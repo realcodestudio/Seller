@@ -1,5 +1,5 @@
 import { PRESET_KIND, PRESET_VERSION } from "./export-preset";
-import type { Activity, CartLine, Product, SaleRecord } from "./types";
+import type { Activity, Category, CartLine, Product, SaleRecord } from "./types";
 
 export interface PresetData {
   activity: Activity;
@@ -50,25 +50,25 @@ export function parsePreset(raw: string, bytes: number): PresetData {
   try {
     parsed = JSON.parse(raw);
   } catch {
-    throw new Error("文件不是合法的 JSON，可能没下载完或被改坏了");
+    throw new Error("文件不是合法的 JSON");
   }
   const preset = asObject(parsed);
   if (!parsed || typeof parsed !== "object") {
-    throw new Error("文件内容不是一个活动预设对象");
+    throw new Error("文件内容不是活动预设");
   }
   const format = str(preset.format);
   if (format && format !== PRESET_KIND) {
-    throw new Error("这不是 Seller 导出的活动预设文件");
+    throw new Error("不是 Seller 导出的活动预设文件");
   }
   const version = num(preset.version, 1);
   if (version > PRESET_VERSION) {
-    throw new Error(`这份预设是 v${version} 导出的，当前系统只支持到 v${PRESET_VERSION}`);
+    throw new Error(`这份预设出自 v${version}，当前系统支持到 v${PRESET_VERSION}`);
   }
 
   const rawActivity = asObject(preset.activity);
   if (!preset.activity && Array.isArray(preset.products)) {
     throw new Error(
-      "这是 ZIP 包里的 activity.json，图片存在包内 images/ 目录，没法单独导回；请选 JSON 那一份预设",
+      "这是 ZIP 包内的 activity.json，图片没有内嵌，无法单独导回",
     );
   }
   const rawProducts = asArray(rawActivity.products);
@@ -87,11 +87,29 @@ export function parsePreset(raw: string, bytes: number): PresetData {
     const spec = optStr(item.spec);
     const barcode = optStr(item.barcode);
     const basePrice = optNum(item.basePrice);
+    const categoryId = optStr(item.categoryId);
+    const stock = optNum(item.stock);
     if (spec) product.spec = spec;
     if (barcode) product.barcode = barcode;
     if (basePrice !== undefined) product.basePrice = Math.max(0, basePrice);
+    if (categoryId) product.categoryId = categoryId;
+    // 进货件数缺字段就是不计库存，跟老预设一个表现
+    if (stock !== undefined) product.stock = Math.max(0, Math.floor(stock));
     return product;
   });
+
+  const categories: Category[] = asArray(rawActivity.categories).map((entry, i) => {
+    const item = asObject(entry);
+    return {
+      id: str(item.id) || `c-${i + 1}`,
+      name: str(item.name).trim() || `分类 ${i + 1}`,
+    };
+  });
+  const known = new Set(categories.map((c) => c.id));
+  for (const product of products) {
+    // 分类没导过来就别留着 id，免得商品在页签里凭空消失
+    if (product.categoryId && !known.has(product.categoryId)) delete product.categoryId;
+  }
 
   const scannerEnabled = rawActivity.scannerEnabled !== false;
   const activity: Activity = {
@@ -102,9 +120,14 @@ export function parsePreset(raw: string, bytes: number): PresetData {
       : new Date().toISOString().slice(0, 10),
     createdAt: str(rawActivity.createdAt) || new Date().toISOString(),
     scannerEnabled,
+    categories,
     products,
   };
   if (optStr(rawActivity.note)) activity.note = optStr(rawActivity.note);
+  const cover = optStr(rawActivity.cover);
+  if (cover) activity.cover = cover;
+  const promos = asArray(rawActivity.promos).map(optStr).filter((s): s is string => !!s);
+  if (promos.length > 0) activity.promos = promos;
   if (rawActivity.focusWatch === false) activity.focusWatch = false;
 
   const records: SaleRecord[] = asArray(preset.records).map((entry, i) => {
@@ -119,7 +142,14 @@ export function parsePreset(raw: string, bytes: number): PresetData {
       num(item.total, Math.round(lines.reduce((sum, l) => sum + l.price * l.qty, 0) * 100) / 100),
     );
     const payment = str(item.payment);
-    return {
+    const audit = item.audit === "ok" || item.audit === "bad" ? item.audit : undefined;
+    const cash = asObject(item.cash);
+    const given = optNum(cash.given);
+    const change = optNum(cash.change);
+    const disc = asObject(item.disc);
+    const discBase = optNum(disc.base);
+    const discOff = optNum(disc.off);
+    const record: SaleRecord = {
       id: str(item.id) || `r-${Date.now().toString(36)}-${i}`,
       activityId: str(item.activityId) || activity.id,
       time: str(item.time) || new Date().toISOString(),
@@ -129,7 +159,19 @@ export function parsePreset(raw: string, bytes: number): PresetData {
       payment: payment === "alipay" || payment === "cash" ? payment : "wechat",
       orderNo: str(item.orderNo) || `IMP${String(i + 1).padStart(4, "0")}`,
       note: optStr(item.note),
+      payNo: optStr(item.payNo),
+      audit,
     };
+    if (given !== undefined && change !== undefined) record.cash = { given, change };
+    // 原价和减免数齐了才认这条优惠，缺数的当没打折
+    if (discBase !== undefined && discOff !== undefined && discOff > 0) {
+      record.disc = {
+        base: Math.max(0, discBase),
+        off: Math.min(Math.max(0, discOff), Math.max(0, discBase)),
+        label: optStr(disc.label) || "整单优惠",
+      };
+    }
+    return record;
   });
 
   const cart: CartLine[] = asArray(preset.cart).map((line, i) => readLine(line, i, patched));
