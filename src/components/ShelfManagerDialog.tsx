@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, Pencil, Plus, Trash2, X } from "lucide-react";
 import Dialog from "./Dialog";
 import MarqueeText from "./MarqueeText";
@@ -14,7 +14,7 @@ interface Props {
   open: boolean;
   products: Product[];
   categories: Category[];
-  /** 其他活动，用来把它们的货物整批抄过来 */
+  /** 其他活动，添加货物时从里面挑货复制 */
   others: Activity[];
   onClose: () => void;
   onAddProduct: (product: Product) => void;
@@ -23,7 +23,9 @@ interface Props {
   onAddCategory: (name: string) => void;
   onRenameCategory: (id: string, name: string) => void;
   onDeleteCategory: (id: string) => void;
-  onCopyFrom: (source: Activity) => void;
+  onCopyFrom: (source: Activity, products: Product[]) => void;
+  /** 扫到的条码：把这行货物滚动到眼前并点亮一下 */
+  reveal: { code: string; at: number } | null;
 }
 
 /** 货架管理：加货、删货、改价改信息、建分类与归类都在这一扇窗口里 */
@@ -40,6 +42,7 @@ export default function ShelfManagerDialog({
   onRenameCategory,
   onDeleteCategory,
   onCopyFrom,
+  reveal,
 }: Props) {
   const [newCategory, setNewCategory] = useState("");
   const [renaming, setRenaming] = useState<{ id: string; name: string } | null>(null);
@@ -48,7 +51,25 @@ export default function ShelfManagerDialog({
   const [editing, setEditing] = useState<Product | null>(null);
   const [addOpen, setAddOpen] = useState(false);
   const [notice, setNotice] = useState("");
-  const [copyFrom, setCopyFrom] = useState("");
+  const [flash, setFlash] = useState<string | null>(null);
+  const rows = useRef(new Map<string, HTMLDivElement>());
+  const seenScan = useRef(0);
+
+  /** 扫码枪在这扇窗口里只导航：滚动到那行货物并点亮一下 */
+  useEffect(() => {
+    if (!reveal || seenScan.current === reveal.at) return;
+    seenScan.current = reveal.at;
+    // 加货/编辑弹窗压在上面的时候不抢它的输入
+    if (addOpen || editing !== null) return;
+    const hit = products.find(
+      (p) => (p.barcode ?? "").trim().toLowerCase() === reveal.code,
+    );
+    if (!hit) return;
+    rows.current.get(hit.id)?.scrollIntoView({ block: "center", behavior: "smooth" });
+    setFlash(hit.id);
+    const timer = setTimeout(() => setFlash(null), 1400);
+    return () => clearTimeout(timer);
+  }, [reveal, products, addOpen, editing]);
 
   const countOf = (id: string) =>
     products.filter((p) => p.categoryId === id).length;
@@ -194,7 +215,7 @@ export default function ShelfManagerDialog({
       </div>
       {categories.length === 0 && (
         <div className="muted" style={{ marginTop: 8 }}>
-          还没建分类。归类后货架顶部会出现对应页签。
+          还没建分类
         </div>
       )}
       {notice && (
@@ -211,24 +232,6 @@ export default function ShelfManagerDialog({
           货物
         </div>
         <div className="flex items-center gap-2">
-          {others.length > 0 && (
-            <select
-              className="chip"
-              value={copyFrom}
-              onChange={(e) => {
-                const src = others.find((a) => a.id === e.target.value);
-                setCopyFrom("");
-                if (src) onCopyFrom(src);
-              }}
-            >
-              <option value="">从其他活动复制…</option>
-              {others.map((a) => (
-                <option key={a.id} value={a.id}>
-                  {a.name}（{a.products.length} 件货物）
-                </option>
-              ))}
-            </select>
-          )}
           <button className="btn btn-filled" onClick={() => setAddOpen(true)}>
             <Plus size={20} />
             添加货物
@@ -238,14 +241,21 @@ export default function ShelfManagerDialog({
 
       {products.length === 0 ? (
         <div className="muted" style={{ padding: 24, textAlign: "center" }}>
-          货架是空的，点上面「添加货物」上架第一件
+          货架是空的
         </div>
       ) : (
         <div className="flex flex-col gap-2">
           {products.map((p) => {
             const discounted = p.basePrice !== undefined && p.price < p.basePrice;
             return (
-              <div className="shelf-row" key={p.id}>
+              <div
+                className={`shelf-row${flash === p.id ? " shelf-row-on" : ""}`}
+                key={p.id}
+                ref={(el) => {
+                  if (el) rows.current.set(p.id, el);
+                  else rows.current.delete(p.id);
+                }}
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img className="shelf-thumb" src={productImage(p.name, p.image)} alt="" />
                 <div className="shelf-main">
@@ -328,10 +338,15 @@ export default function ShelfManagerDialog({
         open={addOpen}
         product={null}
         categories={categories}
+        copySources={others}
         onClose={() => setAddOpen(false)}
         onSave={(next) => {
           onAddProduct(next);
           setAddOpen(false);
+        }}
+        onCopyFrom={(src, picks) => {
+          setAddOpen(false);
+          onCopyFrom(src, picks);
         }}
       />
       <ProductEditDialog

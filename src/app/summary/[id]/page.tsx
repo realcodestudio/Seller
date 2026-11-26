@@ -5,8 +5,10 @@ import { ArrowLeft, Clock, Download, Package, Store, Trophy, Wallet } from "luci
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import Tile from "@/components/Tile";
+import LoadingScreen from "@/components/LoadingScreen";
 import Toast, { type ToastState } from "@/components/Toast";
 import { downloadRecordsXlsx } from "@/lib/export-xlsx";
+import { useOpenTransition, useOpeningHold } from "@/lib/open-transition";
 import { productImage } from "@/lib/product-image";
 import { stockLines, stockFlag, stockNote, type StockLine } from "@/lib/stock";
 import { useActivities, useRecords } from "@/lib/store";
@@ -51,6 +53,9 @@ export default function ClosingReport() {
   const [activities, , activitiesReady] = useActivities();
   const [allRecords, , ready] = useRecords();
   const [toast, setToast] = useState<ToastState | null>(null);
+  /** 从活动卡片开灯放大地进来，加载屏先停一会再放内容 */
+  const pageRef = useOpenTransition<HTMLDivElement>();
+  const held = useOpeningHold();
 
   const activity = activities.find((a) => a.id === activityId);
 
@@ -119,8 +124,8 @@ export default function ClosingReport() {
     });
   }, [activity, stats.records]);
 
-  if (!ready || !activitiesReady) {
-    return <div className="muted" style={{ padding: 32 }}>正在读取本地数据…</div>;
+  if (!ready || !activitiesReady || held) {
+    return <LoadingScreen ref={pageRef} label="正在读取本地数据" />;
   }
 
   if (!activity) {
@@ -138,7 +143,7 @@ export default function ClosingReport() {
   }
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen" ref={pageRef}>
       <header
         className="flex items-center justify-between"
         style={{
@@ -385,7 +390,6 @@ export default function ClosingReport() {
             <div className="t-display" style={{ fontSize: 26 }}>
               库存结存
             </div>
-            <span className="muted">进货减去已售，按现存记录算</span>
           </div>
 
           {stats.stock.length === 0 ? (

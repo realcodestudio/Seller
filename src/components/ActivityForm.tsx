@@ -130,8 +130,8 @@ export default function ActivityForm({ open, activity, onClose, onSave }: Props)
           label="扫码枪模式"
           hint={
             scannerEnabled
-              ? "扫到匹配条码自动加入购物车"
-              : "关闭后扫码枪与手输条码都不加入购物车"
+              ? "条码自动加入购物车"
+              : "条码不加入购物车"
           }
         />
         <Switch
@@ -141,10 +141,10 @@ export default function ActivityForm({ open, activity, onClose, onSave }: Props)
           label="焦点检测"
           hint={
             !scannerEnabled
-              ? "扫码枪模式开启后才会压暗"
+              ? "扫码枪模式未开，不会压暗"
               : focusWatch
-                ? "窗口失去焦点时整屏压暗"
-                : "关闭后不再压暗"
+                ? "失焦时整屏压暗"
+                : "失焦不压暗"
           }
         />
       </div>

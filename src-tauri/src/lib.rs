@@ -1,3 +1,4 @@
+pub mod browser;
 pub mod display;
 pub mod export;
 pub mod kv;
@@ -71,7 +72,8 @@ pub fn run() {
             display_promos,
             display_status,
             display_addresses,
-            export::save_file
+            export::save_file,
+            browser::open_url
         ])
         .run(tauri::generate_context!())
         .expect("启动 Seller 失败");

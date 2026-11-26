@@ -104,8 +104,8 @@ export default function ProductPriceDialog({
       </div>
       <div className="muted" style={{ marginTop: 8 }}>
         {scope === "permanent"
-          ? "修改货架价格，之后每笔按新价计算"
-          : "货架价格不变，这一件按特殊价加入购物车"}
+          ? "之后每单按新价"
+          : "只这一单，货架价不变"}
       </div>
 
       <div className="t-label" style={{ opacity: 0.7, margin: "18px 0 8px" }}>

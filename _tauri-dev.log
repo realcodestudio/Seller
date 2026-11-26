@@ -1,65 +1,331 @@
+
+> sellers@1.0.1 tauri
+> tauri dev
+
      Running BeforeDevCommand (`npm run desktop:dev`)
 
-> sellers@0.1.0 desktop:dev
+> sellers@1.0.1 desktop:dev
 > vite --config desktop/vite.config.ts
 
        Error Found version mismatched Tauri packages. Make sure the NPM package and Rust crate versions are on the same major/minor releases:
 tauri (v2.10.3) : @tauri-apps/api (v2.12.5)
-        Warn Waiting for your frontend dev server to start on http://127.0.0.1:5173/...
-[2m下午11:29:18[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m Re-optimizing dependencies because lockfile has changed
 
-  [32m[1mVITE[22m v7.3.7[39m  [2mready in [0m[1m5347[22m[2m[0m ms[22m
+  [32m[1mVITE[22m v7.3.7[39m  [2mready in [0m[1m2580[22m[2m[0m ms[22m
 
   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m5173[22m/[39m
      Running DevCommand (`cargo  run --no-default-features --color always --`)
         Info Watching E:\Sellers\src-tauri for changes...
-[1m[32m   Compiling[0m sellers v0.1.0 (E:\Sellers\src-tauri)
-[1m[36m    Building[0m [=======================> ] 395/398: selle...[1m[36m    Building[0m [=======================> ] 396/398: sellers [1m[36m    Building[0m [=======================> ] 397/398: selle...                                                            [1m[32m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 23.58s
+[1m[32m   Compiling[0m sellers v1.0.1 (E:\Sellers\src-tauri)
+[1m[36m    Building[0m [=======================> ] 394/398: selle...[1m[36m    Building[0m [=======================> ] 395/398: selle...[1m[36m    Building[0m [=======================> ] 396/398: sellers [1m[36m    Building[0m [=======================> ] 397/398: selle...                                                            [1m[32m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 37.42s
 [1m[32m     Running[0m `target\debug\sellers.exe`
-[2m下午11:31:17[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/TitleBar.tsx, /styles.css[22m
-[2m下午11:31:17[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
-[2m下午11:36:11[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
-[2m下午11:36:23[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
-[2m下午11:36:32[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
-[2m下午11:36:49[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/TitleBar.tsx, /styles.css[22m
-[2m下午11:42:45[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
-[2m下午11:42:48[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
-[2m下午11:42:51[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
-[2m下午11:42:55[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
-[2m下午11:42:59[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /styles.css[22m
-[2m下午11:43:07[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /styles.css[22m
-[2m下午11:43:42[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
-[2m下午11:44:02[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
-[2m下午11:44:10[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
-[2m下午11:44:14[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
-[2m下午11:44:25[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/page.tsx, /styles.css[22m
-[2m下午11:44:29[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
-[2m下午11:44:41[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
-[2m下午11:44:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
-[2m下午11:51:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx[22m
-[2m下午11:51:35[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx[22m
-[2m下午11:51:41[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
-[2m下午11:51:44[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
-[2m下午11:51:48[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
-[2m下午11:51:52[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
-[2m下午11:51:56[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /styles.css[22m
-[2m下午11:52:04[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /styles.css[22m
-[2m下午11:52:12[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /styles.css[22m
-[2m下午11:52:25[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
-[2m下午11:52:34[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
-[2m下午11:52:42[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
-[2m下午11:52:45[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
-[2m下午11:53:01[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
-[2m上午12:01:43[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx[22m
-[2m上午12:01:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx[22m
-[2m上午12:01:59[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
-[2m上午12:02:03[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
-[2m上午12:02:07[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
-[2m上午12:02:14[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
-[2m上午12:02:19[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /styles.css[22m
-[2m上午12:02:29[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /styles.css[22m
-[2m上午12:02:34[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /styles.css[22m
-[2m上午12:02:39[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
-[2m上午12:02:45[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
-[2m上午12:02:53[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
-[2m上午12:02:58[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
+[2m下午1:46:48[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/page.tsx, /styles.css[22m
+[2m下午1:46:55[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/page.tsx, /styles.css[22m
+[2m下午1:52:35[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
+[2m下午1:52:39[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
+[2m下午1:52:44[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /@fs/E:/Sellers/src/components/BackgroundLayer.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/components/SettingsDialog.tsx, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /styles.css[22m
+[2m下午1:52:50[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/SettingsProvider.tsx, /styles.css[22m
+[2m下午1:52:55[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
+[2m下午1:53:04[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
+[2m下午1:53:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
+[2m下午1:53:20[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/Dialog.tsx[22m
+[2m下午1:53:25[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /styles.css[22m
+[2m下午1:53:28[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
+[2m下午1:53:33[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
+[2m下午1:53:37[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
+[2m下午1:53:42[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
+[2m下午1:53:49[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
+[2m下午1:53:53[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
+[2m下午1:54:53[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SettingsDialog.tsx[22m
+[2m下午2:04:58[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/app/page.tsx[22m
+[2m下午2:04:58[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to load url /@fs/E:/Sellers/src/lib/enter-expand.ts (resolved id: E:/Sellers/src/lib/enter-expand.ts) in E:/Sellers/src/app/page.tsx. Does the file exist?
+[2m下午2:05:14[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
+[2m下午2:05:17[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/page.tsx, /styles.css[22m
+[2m下午2:05:23[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/page.tsx, /styles.css[22m
+[2m下午2:05:35[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /styles.css[22m
+[2m下午2:05:42[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /styles.css[22m
+[2m下午2:05:44[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /styles.css[22m
+[2m下午2:05:55[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/summary/[id]/page.tsx, /styles.css[22m
+[2m下午2:05:57[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/summary/[id]/page.tsx, /styles.css[22m
+[2m下午2:05:59[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/summary/[id]/page.tsx, /styles.css[22m
+[2m下午2:06:08[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
+[2m下午2:07:01[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/app/page.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/app/summary/[id]/page.tsx[22m
+[2m下午2:07:05[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/app/page.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/app/summary/[id]/page.tsx[22m
+[2m下午2:09:15[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
+[2m下午2:09:23[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
+[2m下午2:09:27[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /styles.css[22m
+[2m下午2:09:31[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /styles.css[22m
+[2m下午2:09:38[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/summary/[id]/page.tsx, /styles.css[22m
+[2m下午2:09:42[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/summary/[id]/page.tsx, /styles.css[22m
+[2m下午2:12:25[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/app/page.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/app/summary/[id]/page.tsx[22m
+[2m下午2:15:35[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/app/page.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/app/summary/[id]/page.tsx[22m
+[2m下午2:15:41[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/app/page.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/app/summary/[id]/page.tsx[22m
+[2m下午2:15:50[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/app/page.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/app/summary/[id]/page.tsx[22m
+[2m下午2:15:56[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/app/page.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/app/summary/[id]/page.tsx[22m
+[2m下午2:16:00[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /styles.css[22m
+[2m下午2:16:03[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /styles.css[22m
+[2m下午2:16:06[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /styles.css[22m
+[2m下午2:16:10[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /styles.css[22m
+[2m下午2:16:13[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/summary/[id]/page.tsx, /styles.css[22m
+[2m下午2:16:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/summary/[id]/page.tsx, /styles.css[22m
+[2m下午2:16:19[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/summary/[id]/page.tsx, /styles.css[22m
+[2m下午2:16:22[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/app/page.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/app/summary/[id]/page.tsx[22m
+[2m下午2:16:30[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/app/page.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/app/summary/[id]/page.tsx[22m
+[2m下午2:16:45[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/app/page.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/app/summary/[id]/page.tsx[22m
+[2m下午2:18:22[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/app/page.tsx, /@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /@fs/E:/Sellers/src/app/summary/[id]/page.tsx[22m
+[2m下午2:43:09[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/CartPanel.tsx[22m
+[2m下午2:43:12[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/CartPanel.tsx[22m
+[2m下午2:43:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/CartPanel.tsx[22m
+[2m下午2:43:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
+[2m下午2:45:12[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/RecordPanel.tsx[22m
+[2m下午2:45:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/RecordPanel.tsx[22m
+[2m下午2:53:17[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ShelfManagerDialog.tsx[22m
+[2m下午2:53:21[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ShelfManagerDialog.tsx[22m
+[2m下午2:53:21[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ShelfManagerDialog.tsx[22m
+[2m下午2:53:37[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css[22m
+[2m下午2:57:10[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ShelfManagerDialog.tsx[22m
+[2m下午2:57:14[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ShelfManagerDialog.tsx[22m
+[2m下午2:57:21[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ShelfManagerDialog.tsx[22m
+[2m下午2:57:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ShelfManagerDialog.tsx[22m
+[2m下午2:57:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ShelfManagerDialog.tsx[22m
+[2m下午2:57:40[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ShelfManagerDialog.tsx[22m
+[2m下午2:57:57[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ProductEditDialog.tsx[22m
+[2m下午2:58:07[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ProductEditDialog.tsx[22m
+[2m下午2:58:07[22m [31m[1m[vite][22m[39m [31mInternal server error: E:\Sellers\src\components\ProductEditDialog.tsx: Expected corresponding JSX closing tag for <>. (251:4)
+
+[0m [90m 249 |[31m           [33m<[31m[33m/[31m[33mdiv[31m[33m>[31m
+ [90m 250 |[31m         )}
+[31m[1m>[22m[31m[90m 251 |[31m     [33m<[31m[33m/[31m[33mDialog[31m[33m>[31m
+ [90m     |[31m     [31m[1m^[22m[31m
+ [90m 252 |[31m   )[33m;[31m
+ [90m 253 |[31m }
+ [90m 254 |[31m[0m[39m
+  Plugin: [35mvite:react-babel[39m
+  File: [36mE:/Sellers/src/components/ProductEditDialog.tsx[39m:251:4
+[33m  249 |            </div>
+  250 |          )}
+  251 |      </Dialog>
+      |      ^
+  252 |    );
+  253 |  }[39m
+      at constructor (E:\Sellers\node_modules\@babel\parser\lib\index.js:368:19)
+      at TypeScriptParserMixin.raise (E:\Sellers\node_modules\@babel\parser\lib\index.js:6630:19)
+      at TypeScriptParserMixin.jsxParseElementAt (E:\Sellers\node_modules\@babel\parser\lib\index.js:4741:14)
+      at TypeScriptParserMixin.jsxParseElement (E:\Sellers\node_modules\@babel\parser\lib\index.js:4770:17)
+      at TypeScriptParserMixin.parseExprAtom (E:\Sellers\node_modules\@babel\parser\lib\index.js:4780:19)
+      at TypeScriptParserMixin.parseExprSubscripts (E:\Sellers\node_modules\@babel\parser\lib\index.js:8066:23)
+      at TypeScriptParserMixin.parseUpdate (E:\Sellers\node_modules\@babel\parser\lib\index.js:8051:21)
+      at TypeScriptParserMixin.parseMaybeUnary (E:\Sellers\node_modules\@babel\parser\lib\index.js:8031:23)
+      at TypeScriptParserMixin.parseMaybeUnary (E:\Sellers\node_modules\@babel\parser\lib\index.js:13725:18)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (E:\Sellers\node_modules\@babel\parser\lib\index.js:7877:61)
+      at TypeScriptParserMixin.parseExprOps (E:\Sellers\node_modules\@babel\parser\lib\index.js:7882:23)
+      at TypeScriptParserMixin.parseMaybeConditional (E:\Sellers\node_modules\@babel\parser\lib\index.js:7859:23)
+      at TypeScriptParserMixin.parseMaybeAssign (E:\Sellers\node_modules\@babel\parser\lib\index.js:7807:21)
+      at E:\Sellers\node_modules\@babel\parser\lib\index.js:13663:39
+      at TypeScriptParserMixin.tryParse (E:\Sellers\node_modules\@babel\parser\lib\index.js:6996:20)
+      at TypeScriptParserMixin.parseMaybeAssign (E:\Sellers\node_modules\@babel\parser\lib\index.js:13663:18)
+      at E:\Sellers\node_modules\@babel\parser\lib\index.js:7771:39
+      at TypeScriptParserMixin.allowInAnd (E:\Sellers\node_modules\@babel\parser\lib\index.js:9426:12)
+      at TypeScriptParserMixin.parseMaybeAssignAllowIn (E:\Sellers\node_modules\@babel\parser\lib\index.js:7771:17)
+      at TypeScriptParserMixin.parseMaybeAssignAllowInOrVoidPattern (E:\Sellers\node_modules\@babel\parser\lib\index.js:9493:17)
+      at TypeScriptParserMixin.parseParenAndDistinguishExpression (E:\Sellers\node_modules\@babel\parser\lib\index.js:8668:28)
+      at TypeScriptParserMixin.parseParenAndDistinguishExpression (E:\Sellers\node_modules\@babel\parser\lib\index.js:13915:26)
+      at TypeScriptParserMixin.parseExprAtom (E:\Sellers\node_modules\@babel\parser\lib\index.js:8324:23)
+      at TypeScriptParserMixin.parseExprAtom (E:\Sellers\node_modules\@babel\parser\lib\index.js:4785:20)
+      at TypeScriptParserMixin.parseExprSubscripts (E:\Sellers\node_modules\@babel\parser\lib\index.js:8066:23)
+      at TypeScriptParserMixin.parseUpdate (E:\Sellers\node_modules\@babel\parser\lib\index.js:8051:21)
+      at TypeScriptParserMixin.parseMaybeUnary (E:\Sellers\node_modules\@babel\parser\lib\index.js:8031:23)
+      at TypeScriptParserMixin.parseMaybeUnary (E:\Sellers\node_modules\@babel\parser\lib\index.js:13725:18)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (E:\Sellers\node_modules\@babel\parser\lib\index.js:7877:61)
+      at TypeScriptParserMixin.parseExprOps (E:\Sellers\node_modules\@babel\parser\lib\index.js:7882:23)
+      at TypeScriptParserMixin.parseMaybeConditional (E:\Sellers\node_modules\@babel\parser\lib\index.js:7859:23)
+      at TypeScriptParserMixin.parseMaybeAssign (E:\Sellers\node_modules\@babel\parser\lib\index.js:7807:21)
+      at TypeScriptParserMixin.parseMaybeAssign (E:\Sellers\node_modules\@babel\parser\lib\index.js:13674:20)
+      at TypeScriptParserMixin.parseConditional (E:\Sellers\node_modules\@babel\parser\lib\index.js:13490:27)
+      at TypeScriptParserMixin.parseMaybeConditional (E:\Sellers\node_modules\@babel\parser\lib\index.js:7863:17)
+      at TypeScriptParserMixin.parseMaybeAssign (E:\Sellers\node_modules\@babel\parser\lib\index.js:7807:21)
+      at TypeScriptParserMixin.parseMaybeAssign (E:\Sellers\node_modules\@babel\parser\lib\index.js:13674:20)
+      at TypeScriptParserMixin.parseExpressionBase (E:\Sellers\node_modules\@babel\parser\lib\index.js:7755:23)
+      at E:\Sellers\node_modules\@babel\parser\lib\index.js:7751:39
+      at TypeScriptParserMixin.allowInAnd (E:\Sellers\node_modules\@babel\parser\lib\index.js:9426:12)
+      at TypeScriptParserMixin.parseExpression (E:\Sellers\node_modules\@babel\parser\lib\index.js:7751:17)
+      at TypeScriptParserMixin.jsxParseExpressionContainer (E:\Sellers\node_modules\@babel\parser\lib\index.js:4653:31)
+      at TypeScriptParserMixin.jsxParseElementAt (E:\Sellers\node_modules\@babel\parser\lib\index.js:4732:36)
+      at TypeScriptParserMixin.jsxParseElement (E:\Sellers\node_modules\@babel\parser\lib\index.js:4770:17)
+      at TypeScriptParserMixin.parseExprAtom (E:\Sellers\node_modules\@babel\parser\lib\index.js:4780:19)
+      at TypeScriptParserMixin.parseExprSubscripts (E:\Sellers\node_modules\@babel\parser\lib\index.js:8066:23)
+      at TypeScriptParserMixin.parseUpdate (E:\Sellers\node_modules\@babel\parser\lib\index.js:8051:21)
+      at TypeScriptParserMixin.parseMaybeUnary (E:\Sellers\node_modules\@babel\parser\lib\index.js:8031:23)
+      at TypeScriptParserMixin.parseMaybeUnary (E:\Sellers\node_modules\@babel\parser\lib\index.js:13725:18)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (E:\Sellers\node_modules\@babel\parser\lib\index.js:7877:61)
+[2m下午2:58:07[22m [31m[1m[vite][22m[39m [31mInternal server error: E:\Sellers\src\components\ProductEditDialog.tsx: Expected corresponding JSX closing tag for <>. (251:4)
+
+[0m [90m 249 |[31m           [33m<[31m[33m/[31m[33mdiv[31m[33m>[31m
+ [90m 250 |[31m         )}
+[31m[1m>[22m[31m[90m 251 |[31m     [33m<[31m[33m/[31m[33mDialog[31m[33m>[31m
+ [90m     |[31m     [31m[1m^[22m[31m
+ [90m 252 |[31m   )[33m;[31m
+ [90m 253 |[31m }
+ [90m 254 |[31m[0m[39m
+  Plugin: [35mvite:react-babel[39m
+  File: [36mE:/Sellers/src/components/ProductEditDialog.tsx[39m:251:4
+[33m  249 |            </div>
+  250 |          )}
+  251 |      </Dialog>
+      |      ^
+  252 |    );
+  253 |  }[39m
+      at constructor (E:\Sellers\node_modules\@babel\parser\lib\index.js:368:19)
+      at TypeScriptParserMixin.raise (E:\Sellers\node_modules\@babel\parser\lib\index.js:6630:19)
+      at TypeScriptParserMixin.jsxParseElementAt (E:\Sellers\node_modules\@babel\parser\lib\index.js:4741:14)
+      at TypeScriptParserMixin.jsxParseElement (E:\Sellers\node_modules\@babel\parser\lib\index.js:4770:17)
+      at TypeScriptParserMixin.parseExprAtom (E:\Sellers\node_modules\@babel\parser\lib\index.js:4780:19)
+      at TypeScriptParserMixin.parseExprSubscripts (E:\Sellers\node_modules\@babel\parser\lib\index.js:8066:23)
+      at TypeScriptParserMixin.parseUpdate (E:\Sellers\node_modules\@babel\parser\lib\index.js:8051:21)
+      at TypeScriptParserMixin.parseMaybeUnary (E:\Sellers\node_modules\@babel\parser\lib\index.js:8031:23)
+      at TypeScriptParserMixin.parseMaybeUnary (E:\Sellers\node_modules\@babel\parser\lib\index.js:13725:18)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (E:\Sellers\node_modules\@babel\parser\lib\index.js:7877:61)
+      at TypeScriptParserMixin.parseExprOps (E:\Sellers\node_modules\@babel\parser\lib\index.js:7882:23)
+      at TypeScriptParserMixin.parseMaybeConditional (E:\Sellers\node_modules\@babel\parser\lib\index.js:7859:23)
+      at TypeScriptParserMixin.parseMaybeAssign (E:\Sellers\node_modules\@babel\parser\lib\index.js:7807:21)
+      at E:\Sellers\node_modules\@babel\parser\lib\index.js:13663:39
+      at TypeScriptParserMixin.tryParse (E:\Sellers\node_modules\@babel\parser\lib\index.js:6996:20)
+      at TypeScriptParserMixin.parseMaybeAssign (E:\Sellers\node_modules\@babel\parser\lib\index.js:13663:18)
+      at E:\Sellers\node_modules\@babel\parser\lib\index.js:7771:39
+      at TypeScriptParserMixin.allowInAnd (E:\Sellers\node_modules\@babel\parser\lib\index.js:9426:12)
+      at TypeScriptParserMixin.parseMaybeAssignAllowIn (E:\Sellers\node_modules\@babel\parser\lib\index.js:7771:17)
+      at TypeScriptParserMixin.parseMaybeAssignAllowInOrVoidPattern (E:\Sellers\node_modules\@babel\parser\lib\index.js:9493:17)
+      at TypeScriptParserMixin.parseParenAndDistinguishExpression (E:\Sellers\node_modules\@babel\parser\lib\index.js:8668:28)
+      at TypeScriptParserMixin.parseParenAndDistinguishExpression (E:\Sellers\node_modules\@babel\parser\lib\index.js:13915:26)
+      at TypeScriptParserMixin.parseExprAtom (E:\Sellers\node_modules\@babel\parser\lib\index.js:8324:23)
+      at TypeScriptParserMixin.parseExprAtom (E:\Sellers\node_modules\@babel\parser\lib\index.js:4785:20)
+      at TypeScriptParserMixin.parseExprSubscripts (E:\Sellers\node_modules\@babel\parser\lib\index.js:8066:23)
+      at TypeScriptParserMixin.parseUpdate (E:\Sellers\node_modules\@babel\parser\lib\index.js:8051:21)
+      at TypeScriptParserMixin.parseMaybeUnary (E:\Sellers\node_modules\@babel\parser\lib\index.js:8031:23)
+      at TypeScriptParserMixin.parseMaybeUnary (E:\Sellers\node_modules\@babel\parser\lib\index.js:13725:18)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (E:\Sellers\node_modules\@babel\parser\lib\index.js:7877:61)
+      at TypeScriptParserMixin.parseExprOps (E:\Sellers\node_modules\@babel\parser\lib\index.js:7882:23)
+      at TypeScriptParserMixin.parseMaybeConditional (E:\Sellers\node_modules\@babel\parser\lib\index.js:7859:23)
+      at TypeScriptParserMixin.parseMaybeAssign (E:\Sellers\node_modules\@babel\parser\lib\index.js:7807:21)
+      at TypeScriptParserMixin.parseMaybeAssign (E:\Sellers\node_modules\@babel\parser\lib\index.js:13674:20)
+      at TypeScriptParserMixin.parseConditional (E:\Sellers\node_modules\@babel\parser\lib\index.js:13490:27)
+      at TypeScriptParserMixin.parseMaybeConditional (E:\Sellers\node_modules\@babel\parser\lib\index.js:7863:17)
+      at TypeScriptParserMixin.parseMaybeAssign (E:\Sellers\node_modules\@babel\parser\lib\index.js:7807:21)
+      at TypeScriptParserMixin.parseMaybeAssign (E:\Sellers\node_modules\@babel\parser\lib\index.js:13674:20)
+      at TypeScriptParserMixin.parseExpressionBase (E:\Sellers\node_modules\@babel\parser\lib\index.js:7755:23)
+      at E:\Sellers\node_modules\@babel\parser\lib\index.js:7751:39
+      at TypeScriptParserMixin.allowInAnd (E:\Sellers\node_modules\@babel\parser\lib\index.js:9426:12)
+      at TypeScriptParserMixin.parseExpression (E:\Sellers\node_modules\@babel\parser\lib\index.js:7751:17)
+      at TypeScriptParserMixin.jsxParseExpressionContainer (E:\Sellers\node_modules\@babel\parser\lib\index.js:4653:31)
+      at TypeScriptParserMixin.jsxParseElementAt (E:\Sellers\node_modules\@babel\parser\lib\index.js:4732:36)
+      at TypeScriptParserMixin.jsxParseElement (E:\Sellers\node_modules\@babel\parser\lib\index.js:4770:17)
+      at TypeScriptParserMixin.parseExprAtom (E:\Sellers\node_modules\@babel\parser\lib\index.js:4780:19)
+      at TypeScriptParserMixin.parseExprSubscripts (E:\Sellers\node_modules\@babel\parser\lib\index.js:8066:23)
+      at TypeScriptParserMixin.parseUpdate (E:\Sellers\node_modules\@babel\parser\lib\index.js:8051:21)
+      at TypeScriptParserMixin.parseMaybeUnary (E:\Sellers\node_modules\@babel\parser\lib\index.js:8031:23)
+      at TypeScriptParserMixin.parseMaybeUnary (E:\Sellers\node_modules\@babel\parser\lib\index.js:13725:18)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (E:\Sellers\node_modules\@babel\parser\lib\index.js:7877:61)
+[2m下午2:58:10[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ProductEditDialog.tsx[22m
+[2m下午2:58:21[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/app/globals.css[22m
+[2m下午2:58:35[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ProductEditDialog.tsx[22m
+[2m下午2:58:52[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ProductEditDialog.tsx[22m
+[2m下午2:59:00[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ProductEditDialog.tsx[22m
+[2m下午2:59:13[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ProductEditDialog.tsx[22m
+[2m下午2:59:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ShelfManagerDialog.tsx[22m
+[2m下午3:02:27[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/app/globals.css[22m
+[2m下午3:02:46[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ProductEditDialog.tsx[22m
+[2m下午3:02:57[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ProductEditDialog.tsx[22m
+[2m下午3:03:12[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ProductEditDialog.tsx[22m
+[2m下午3:03:17[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ShelfManagerDialog.tsx[22m
+[2m下午3:03:17[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ShelfManagerDialog.tsx[22m
+[2m下午3:03:20[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ShelfManagerDialog.tsx[22m
+[2m下午3:03:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /styles.css[22m
+[2m下午3:07:25[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /styles.css[22m
+[2m下午3:07:34[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /styles.css[22m
+[2m下午3:07:34[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /styles.css[22m
+[2m下午3:07:37[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ShelfManagerDialog.tsx[22m
+[2m下午3:07:40[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ShelfManagerDialog.tsx[22m
+[2m下午3:07:45[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ShelfManagerDialog.tsx[22m
+[2m下午3:07:50[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ShelfManagerDialog.tsx[22m
+[2m下午3:07:55[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/app/globals.css[22m
+[2m下午3:08:00[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ShelfManagerDialog.tsx[22m
+[2m下午3:17:21[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/app/page.tsx, /@fs/E:/Sellers/src/components/PresetExportDialog.tsx, /@fs/E:/Sellers/src/components/PresetImportDialog.tsx[22m
+[2m下午3:17:38[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/app/page.tsx, /@fs/E:/Sellers/src/components/PresetExportDialog.tsx, /@fs/E:/Sellers/src/components/PresetImportDialog.tsx[22m
+[2m下午3:17:47[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/PresetExportDialog.tsx[22m
+[2m下午3:17:51[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/PresetExportDialog.tsx[22m
+[2m下午3:17:51[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/PresetExportDialog.tsx[22m
+[2m下午3:17:58[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/PresetExportDialog.tsx[22m
+[2m下午3:18:07[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/page.tsx, /styles.css[22m
+[2m下午3:18:07[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/page.tsx, /styles.css[22m
+[2m下午3:18:15[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/page.tsx, /styles.css[22m
+[2m下午3:18:30[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/PresetImportDialog.tsx[22m
+[2m下午3:18:52[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/PresetImportDialog.tsx[22m
+[2m下午3:19:14[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/PresetExportDialog.tsx[22m
+[2m下午3:19:53[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/PresetExportDialog.tsx[22m
+[2m下午3:22:51[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/app/globals.css[22m
+[2m下午3:22:57[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/page.tsx, /styles.css[22m
+[2m下午3:25:30[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/PresetExportDialog.tsx[22m
+[2m下午3:28:42[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /styles.css[22m
+[2m下午3:28:42[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /styles.css[22m
+[2m下午3:28:48[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /styles.css[22m
+[2m下午3:28:48[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /styles.css[22m
+[2m下午3:28:55[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /styles.css[22m
+[2m下午3:28:55[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /styles.css[22m
+[2m下午3:29:01[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /styles.css[22m
+[2m下午3:29:01[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /styles.css[22m
+[2m下午3:29:14[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/sale/[id]/page.tsx, /styles.css[22m
+[2m下午3:29:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/summary/[id]/page.tsx, /styles.css[22m
+[2m下午3:29:38[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ActivityForm.tsx[22m
+[2m下午3:32:08[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx[22m
+[2m下午3:32:15[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx[22m
+[2m下午3:32:18[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx[22m
+[2m下午3:32:21[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx[22m
+[2m下午3:32:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx[22m
+[2m下午3:32:30[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/DualScreenDialog.tsx[22m
+[2m下午3:32:38[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/FocusVeil.tsx[22m
+[2m下午3:32:48[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ImageCropperDialog.tsx[22m
+[2m下午3:32:48[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [33mhmr invalidate [39m[2m/@fs/E:/Sellers/src/components/ImageCropperDialog.tsx[22m Could not Fast Refresh ("BANNER" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2m下午3:32:48[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/components/DualScreenDialog.tsx, /@fs/E:/Sellers/src/components/CoverField.tsx, /@fs/E:/Sellers/src/components/ImageField.tsx[22m
+[2m下午3:32:55[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/CoverField.tsx[22m
+[2m下午3:32:59[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ImageField.tsx[22m
+[2m下午3:33:09[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ImageField.tsx[22m
+[2m下午3:33:17[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ImageField.tsx[22m
+[2m下午3:33:32[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/PresetImportDialog.tsx[22m
+[2m下午3:33:37[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/PresetImportDialog.tsx[22m
+[2m下午3:33:40[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/PresetImportDialog.tsx[22m
+[2m下午3:33:42[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/PresetImportDialog.tsx[22m
+[2m下午3:33:55[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/PresetExportDialog.tsx[22m
+[2m下午3:34:02[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ProductEditDialog.tsx[22m
+[2m下午3:34:07[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ProductEditDialog.tsx[22m
+[2m下午3:34:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ProductPanel.tsx[22m
+[2m下午3:34:28[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ProductPriceDialog.tsx[22m
+[2m下午3:34:39[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/RecordPanel.tsx[22m
+[2m下午3:34:41[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/RecordPanel.tsx[22m
+[2m下午3:34:46[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/RecordPanel.tsx[22m
+[2m下午3:34:50[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/RecordPanel.tsx[22m
+[2m下午3:34:58[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/RecordPanel.tsx[22m
+[2m下午3:35:04[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SaveChip.tsx[22m
+[2m下午3:35:07[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/SaveChip.tsx[22m
+[2m下午3:35:12[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ShelfManagerDialog.tsx[22m
+[2m下午3:35:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/components/ShelfManagerDialog.tsx[22m
+[2m下午3:38:36[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/page.tsx, /styles.css[22m
+[2m下午3:38:40[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/page.tsx, /styles.css[22m
+[2m下午3:38:43[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/page.tsx, /styles.css[22m
+        Info File src-tauri\src\browser.rs changed. Rebuilding application...
+     Running DevCommand (`cargo  run --no-default-features --color always --`)
+[1m[32m   Compiling[0m sellers v1.0.1 (E:\Sellers\src-tauri)
+[1m[36m    Building[0m [=======================> ] 396/398: sellers         Info File src-tauri\src\browser.rs changed. Rebuilding application...
+     Running DevCommand (`cargo  run --no-default-features --color always --`)
+[1m[32m   Compiling[0m sellers v1.0.1 (E:\Sellers\src-tauri)
+[1m[36m    Building[0m [=======================> ] 396/398: sellers         Info File src-tauri\src\lib.rs changed. Rebuilding application...
+     Running DevCommand (`cargo  run --no-default-features --color always --`)
+[1m[32m   Compiling[0m sellers v1.0.1 (E:\Sellers\src-tauri)
+[1m[36m    Building[0m [=======================> ] 396/398: sellers         Info File src-tauri\src\lib.rs changed. Rebuilding application...
+     Running DevCommand (`cargo  run --no-default-features --color always --`)
+[1m[32m   Compiling[0m sellers v1.0.1 (E:\Sellers\src-tauri)
+[1m[36m    Building[0m [=======================> ] 396/398: sellers [2m下午3:42:44[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mE:/Sellers/src/lib/desktop.ts[22m
+[2m下午3:42:46[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/app/page.tsx[22m
+[1m[36m    Building[0m [=======================> ] 397/398: selle...                                                            [1m[32m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 15.01s
+[1m[32m     Running[0m `target\debug\sellers.exe`
+[2m下午3:43:00[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/page.tsx, /styles.css[22m
+[2m下午3:43:02[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/@fs/E:/Sellers/src/app/page.tsx, /styles.css[22m
+[2m下午3:43:14[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/styles.css, /@fs/E:/Sellers/src/app/globals.css[22m

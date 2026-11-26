@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
+import LoadingScreen from "@/components/LoadingScreen";
 import ActivityForm from "@/components/ActivityForm";
 import BreakScreen from "@/components/BreakScreen";
 import CartPanel from "@/components/CartPanel";
@@ -33,6 +34,7 @@ import { downloadRecordsXlsx } from "@/lib/export-xlsx";
 import { useCustomerDisplay, type SaleMark } from "@/lib/display";
 import { discountOf, priceCart } from "@/lib/discount";
 import { flyToCart } from "@/lib/fly-to-cart";
+import { useOpenTransition, useOpeningHold } from "@/lib/open-transition";
 import { useAppSettings } from "@/lib/settings";
 import { useActivities, useCart, useRecords } from "@/lib/store";
 import { useBarcodeScanner } from "@/lib/use-scanner";
@@ -66,6 +68,9 @@ export default function SaleScreen() {
   const router = useRouter();
   const params = useParams<{ id: string }>();
   const activityId = params?.id ?? "";
+  /** 从活动卡片开灯放大地进来，加载屏先停一会再放内容 */
+  const pageRef = useOpenTransition<HTMLDivElement>();
+  const held = useOpeningHold();
 
   const [activities, setActivities, activitiesReady] = useActivities();
   const [allRecords, setRecords] = useRecords();
@@ -87,6 +92,10 @@ export default function SaleScreen() {
   const [auditMode, setAuditMode] = useState(false);
   const [cashOpen, setCashOpen] = useState(false);
   const [shelfOpen, setShelfOpen] = useState(false);
+  /** 货架管理开着时，扫到的条码不加入购物车，改成把那一行货物定位出来 */
+  const [shelfReveal, setShelfReveal] = useState<{ code: string; at: number } | null>(
+    null,
+  );
   const [dualOpen, setDualOpen] = useState(false);
   const [discOpen, setDiscOpen] = useState(false);
   /** 整单优惠的规则只跟着当前这一单走 */
@@ -102,9 +111,7 @@ export default function SaleScreen() {
   const activity = activities.find((a) => a.id === activityId);
   const ended = activity?.ended === true;
   const paused = !ended && activity?.paused === true;
-  const blockReason = ended
-    ? "本场活动已结束，只能查看总结与导出"
-    : "当前是休息状态，恢复营业后才能继续售货";
+  const blockReason = ended ? "本场已结束，不再收单" : "休息中，不再收单";
 
   const records = useMemo(
     () => allRecords.filter((r) => r.activityId === activityId),
@@ -225,6 +232,10 @@ export default function SaleScreen() {
 
   const handleScan = useCallback(
     (code: string) => {
+      if (shelfOpen) {
+        setShelfReveal({ code, at: Date.now() });
+        return;
+      }
       if (ended || paused) {
         notify(blockReason, "warn");
         return;
@@ -236,7 +247,7 @@ export default function SaleScreen() {
       addToCart(target);
       notify(`扫码加入 ${target.name} · ${priceLabel(target.price)}`);
     },
-    [activity, addToCart, blockReason, ended, notify, paused],
+    [activity, addToCart, blockReason, ended, notify, paused, shelfOpen],
   );
 
   const handleBlockedScan = useCallback(() => {
@@ -322,10 +333,10 @@ export default function SaleScreen() {
     [activity, notify, setActivities],
   );
 
-  /** 抄别的活动的货：条码撞车的会让孩子扫码认不出，所以跳过；分类是本场独有的，一律落回未分类 */
+  /** 抄别的活动的货：只落勾选的那些。条码撞车的会让孩子扫码认不出，所以跳过；分类是本场独有的，一律落回未分类 */
   const copyProducts = useCallback(
-    (source: Activity) => {
-      if (!activity) return;
+    (source: Activity, picked: Product[]) => {
+      if (!activity || picked.length === 0) return;
       const taken = new Set(
         activity.products
           .map((p) => (p.barcode ?? "").trim().toLowerCase())
@@ -333,7 +344,7 @@ export default function SaleScreen() {
       );
       const copied: Product[] = [];
       let skipped = 0;
-      for (const p of source.products) {
+      for (const p of picked) {
         const code = (p.barcode ?? "").trim().toLowerCase();
         if (code && taken.has(code)) {
           skipped += 1;
@@ -376,9 +387,7 @@ export default function SaleScreen() {
           listPrice: product.price,
         },
       ]);
-      notify(
-        `已按单次价 ${yuan(price)} 加入购物车，货架价 ${yuan(product.price)} 不变`,
-      );
+      notify(`已按单次价 ${yuan(price)} 加入购物车`);
     },
     [blockByStock, notify, setCart],
   );
@@ -628,8 +637,8 @@ export default function SaleScreen() {
     [activityId, notify, setActivities],
   );
 
-  if (!activitiesReady || !cartReady) {
-    return <div className="muted" style={{ padding: 32 }}>正在读取本机数据…</div>;
+  if (!activitiesReady || !cartReady || held) {
+    return <LoadingScreen ref={pageRef} />;
   }
 
   if (!activity) {
@@ -647,7 +656,7 @@ export default function SaleScreen() {
   }
 
   return (
-    <div className="flex h-screen flex-col">
+    <div className="flex h-screen flex-col" ref={pageRef}>
       <header
         className="flex items-center justify-between"
         style={{
@@ -682,7 +691,7 @@ export default function SaleScreen() {
             title={
               activity.scannerEnabled === false
                 ? "扫码枪已关闭"
-                : "扫到货架条码直接加入购物车，不用回车"
+                : "扫码枪待命"
             }
             style={{
               background: activity.scannerEnabled === false
@@ -849,7 +858,7 @@ export default function SaleScreen() {
         onClose={() => setCloseOpen(false)}
         width={440}
         title="确认暂时闭店？"
-        subtitle="暂停收单，购物车与售出记录保持不变"
+        subtitle="暂停收单"
         footer={
           <>
             <button className="btn btn-text" onClick={() => setCloseOpen(false)}>
@@ -868,7 +877,7 @@ export default function SaleScreen() {
         }
       >
         <div className="muted">
-          本场已成交 {records.length} 笔 · {yuan(revenue)}。休息期间货架、扫码枪和结账都会先停下。
+          本场已成交 {records.length} 笔 · {yuan(revenue)}。
         </div>
         {cart.length > 0 && (
           <div
@@ -878,7 +887,7 @@ export default function SaleScreen() {
               color: "var(--md-error)",
             }}
           >
-            购物车还留着 {cart.reduce((s, l) => s + l.qty, 0)} 件，恢复营业后接着结账就行。
+            购物车留着 {cart.reduce((s, l) => s + l.qty, 0)} 件未结账。
           </div>
         )}
       </Dialog>
@@ -888,7 +897,7 @@ export default function SaleScreen() {
         onClose={() => setEndOpen(false)}
         width={460}
         title="确认结束整场活动？"
-        subtitle="不再收单，账目仍可查看与导出"
+        subtitle="不再收单"
         footer={
           <>
             <button className="btn btn-text" onClick={() => setEndOpen(false)}>
@@ -913,7 +922,7 @@ export default function SaleScreen() {
         }
       >
         <div className="muted">
-          本场已成交 {records.length} 笔 · {yuan(revenue)}。结束后要再卖货，得点「重新开放」。
+          本场已成交 {records.length} 笔 · {yuan(revenue)}。
         </div>
         {cart.length > 0 && (
           <div
@@ -923,7 +932,7 @@ export default function SaleScreen() {
               color: "var(--md-error)",
             }}
           >
-            购物车还有 {cart.reduce((s, l) => s + l.qty, 0)} 件未结账，结束后这一单补不回来了。
+            购物车留着 {cart.reduce((s, l) => s + l.qty, 0)} 件未结账。
           </div>
         )}
       </Dialog>
@@ -944,7 +953,7 @@ export default function SaleScreen() {
         title="审计售出记录"
         subtitle={`${activity.name} · ${records.length} 笔 · 营业额 ${yuan(revenue)}`}
       >
-        <div style={{ height: "56vh", display: "flex" }}>
+        <div style={{ height: "calc(56vh / var(--ui-zoom))", display: "flex" }}>
           <RecordPanel
             records={records}
             activityName={activity.name}
@@ -985,6 +994,7 @@ export default function SaleScreen() {
         onRenameCategory={renameCategory}
         onDeleteCategory={deleteCategory}
         onCopyFrom={copyProducts}
+        reveal={shelfReveal}
       />
 
       <DualScreenDialog

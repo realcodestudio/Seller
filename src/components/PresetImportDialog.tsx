@@ -109,9 +109,6 @@ export default function PresetImportDialog({ open, activities, onClose, onImport
       {!preset && !error && (
         <div style={{ display: "grid", placeItems: "center", padding: "18px 0 8px", gap: 12 }}>
           <FileJson size={54} strokeWidth={1.6} style={{ opacity: 0.5 }} />
-          <div className="muted" style={{ textAlign: "center", maxWidth: 380 }}>
-            ZIP 包的图片是单独文件，不能直接还原，要用 JSON 预设。
-          </div>
           <Tile
             icon={FolderOpen}
             label="选择 JSON 文件"
@@ -210,20 +207,20 @@ export default function PresetImportDialog({ open, activities, onClose, onImport
             >
               <TriangleAlert size={24} />
               <span>
-                本机已有同名活动「{clash.name}」（{clash.products.length} 件商品）。覆盖会替换其商品与售出记录。
+                本机已有同名活动「{clash.name}」，覆盖会替换其商品与售出记录。
               </span>
             </div>
           )}
 
           {preset.patched > 0 && (
             <div className="muted" style={{ gridColumn: "1 / -1" }}>
-              {preset.patched} 处字段缺失或非数字，已按默认值补齐，导入后核对价格。
+              {preset.patched} 处字段缺失，已按默认值补齐。
             </div>
           )}
 
           {preset.bytes > 4 * 1024 * 1024 && (
             <div className="muted" style={{ gridColumn: "1 / -1" }}>
-              文件 {presetSizeLabel(preset.bytes)}，图片内嵌，可能超出本机存储上限。
+              文件 {presetSizeLabel(preset.bytes)}，可能超出本机存储上限。
             </div>
           )}
 

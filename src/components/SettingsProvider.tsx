@@ -45,6 +45,17 @@ export default function SettingsProvider({ children }: { children: ReactNode }) 
     }
   }, [settings.accent]);
 
+  /**
+   * 缩放用根元素的 zoom：排版、间距、热区一起变，不用逐个组件配合。
+   * --ui-zoom 同时挂出去，给撑满视口的那几处尺寸除回去（vh 不参与缩放）。
+   */
+  useEffect(() => {
+    const root = document.documentElement;
+    const zoom = settings.uiScale / 100;
+    root.style.setProperty("zoom", String(zoom));
+    root.style.setProperty("--ui-zoom", String(zoom));
+  }, [settings.uiScale]);
+
   const value = useMemo<AppSettingsValue>(
     () => ({
       settings,

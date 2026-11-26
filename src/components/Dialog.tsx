@@ -84,7 +84,7 @@ export default function Dialog({
         style={{
           width,
           maxWidth: "100%",
-          maxHeight: "88vh",
+          maxHeight: "calc(88vh / var(--ui-zoom))",
           display: "flex",
           flexDirection: "column",
           background: "var(--md-surface-container-high)",

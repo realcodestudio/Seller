@@ -116,7 +116,7 @@ export default function ImageField({ value, name, onChange, compact }: Props) {
               className="icon-btn"
               onClick={() => onChange("")}
               aria-label="清除图片"
-              title="清除图片，恢复自动生成"
+              title="清除图片"
             >
               <X size={22} />
             </button>
@@ -152,14 +152,14 @@ export default function ImageField({ value, name, onChange, compact }: Props) {
             className="icon-btn"
             onClick={() => onChange("")}
             aria-label="清除图片"
-            title="清除图片，恢复自动生成"
+            title="清除图片"
           >
             <X size={24} />
           </button>
         ) : null}
       </div>
       <div className="muted" style={{ marginTop: 8, fontSize: 13 }}>
-        选完图片后会进入裁剪，按货架图的 1:1 比例保存
+        1:1 货架图
       </div>
       {cropper}
       {notice}

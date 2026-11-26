@@ -101,7 +101,7 @@ export default function CoverField({ value, name, onChange }: Props) {
         )}
       </div>
       <div className="muted" style={{ marginTop: 8, fontSize: 13 }}>
-        选完会进入裁剪，按 4:3 保存后铺满整张活动卡片；不设图会自动生成一张
+        4:3 铺满活动卡片
       </div>
       {error && (
         <div

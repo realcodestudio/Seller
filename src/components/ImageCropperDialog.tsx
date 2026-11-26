@@ -127,7 +127,7 @@ export default function ImageCropperDialog({
       onClose={onClose}
       width={420}
       title={heading}
-      subtitle={`${name ?? "图片"} · ${ratio.label} 比例，拖动移动，滚轮缩放`}
+      subtitle={`${name ?? "图片"} · ${ratio.label}`}
       footer={
         <>
           <button className="btn btn-text" onClick={onClose}>

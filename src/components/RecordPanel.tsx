@@ -147,7 +147,7 @@ export default function RecordPanel({
               label="收起"
               tone="neutral"
               iconOnly
-              title="收起记录，让出货架高度"
+              title="收起记录"
               onClick={onToggleCollapsed}
             />
           )}
@@ -172,7 +172,7 @@ export default function RecordPanel({
       <div className="card-body">
         {records.length === 0 ? (
           <div className="muted" style={{ padding: 24, textAlign: "center" }}>
-            暂无售出记录，本场活动结账后会自动记入这里
+            暂无售出记录
           </div>
         ) : (
           <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
@@ -267,7 +267,7 @@ export default function RecordPanel({
                               : undefined
                           }
                           title={
-                            r.audit === "ok" ? "已核对无误，再点取消" : "核对无误"
+                            r.audit === "ok" ? "已核对" : "核对无误"
                           }
                           aria-label={
                             r.audit === "ok"
@@ -291,7 +291,7 @@ export default function RecordPanel({
                                 }
                               : undefined
                           }
-                          title={r.audit === "bad" ? "已标记异常，再点取消" : "标记异常"}
+                          title={r.audit === "bad" ? "已标记异常" : "标记异常"}
                           aria-label={
                             r.audit === "bad"
                               ? `取消 ${r.orderNo} 的异常标记`
@@ -446,7 +446,7 @@ export default function RecordPanel({
                       <>
                         <DraftField
                           label="支付单号"
-                          placeholder="微信/支付宝交易单号，可留空"
+                          placeholder="交易单号（选填）"
                           ariaLabel={`填写 ${r.orderNo} 的支付平台交易单号`}
                           value={drafts.payNo[r.id] ?? r.payNo ?? ""}
                           onDraft={(text) =>
@@ -508,9 +508,7 @@ export default function RecordPanel({
                         </>
                       ) : (
                         <>
-                          <span className="muted" style={{ flex: 1 }}>
-                            删除需二次确认
-                          </span>
+                          <div style={{ flex: 1 }} />
                           <Tile
                             icon={Trash2}
                             label="删除记录"

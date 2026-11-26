@@ -134,7 +134,7 @@ function PromoGallery({
             lineHeight: 1.5,
           }}
         >
-          购物车空着时顾客屏轮播这几张图，不加则仍显示清单。
+          空车时顾客屏轮播这几张图
         </div>
       ) : (
         <>
@@ -298,7 +298,7 @@ export default function DualScreenDialog({
       onClose={onClose}
       width={620}
       title="双屏模式"
-      subtitle="平板与电脑连同一个网络，显示顾客这一单"
+      subtitle="平板显示顾客这一单"
       footer={
         <button className="btn btn-filled" onClick={onClose}>
           完成
@@ -311,7 +311,7 @@ export default function DualScreenDialog({
         hint={
           settings.dualScreen
             ? "购物车一变就推给平板"
-            : "本机在内网开放一个只读页面，平板断线不影响售货"
+            : "平板不显示这一单"
         }
         icon={MonitorSmartphone}
         onChange={(checked) => void toggle(checked)}
@@ -356,7 +356,7 @@ export default function DualScreenDialog({
                 background: "var(--md-surface-container)",
               }}
             >
-              没读到本机网卡地址，点右上角「刷新」。
+              未读到本机网卡地址
             </div>
           ) : (
             <div style={{ display: "grid", gap: 8 }}>
@@ -381,7 +381,6 @@ export default function DualScreenDialog({
             </div>
           )}
           <div className="muted" style={{ marginTop: 10, lineHeight: 1.5 }}>
-            地址取平板所连那张网卡；平板连上后，对应那行会标出「平板在用」。
             在收银机预览排版：{" "}
             <b style={{ fontVariantNumeric: "tabular-nums" }}>
               http://127.0.0.1:{settings.dualPort}/display
@@ -416,7 +415,6 @@ export default function DualScreenDialog({
             <li>平板要和电脑在同一个网络，电脑开热点也行。</li>
             <li>首次监听时 Windows 防火墙要放行专用和公用两种网络。</li>
             <li>Safari 打开地址后「添加到主屏幕」，自动锁定设为永不。</li>
-            <li>顾客屏只出示品名、单价、数量、合计，不含成本与账目。</li>
           </ol>
         </>
       )}

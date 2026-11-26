@@ -41,9 +41,6 @@ export default function FocusVeil({ enabled }: { enabled: boolean }) {
       <div className="veil-card">
         <MonitorOff size={44} strokeWidth={2.2} />
         <div className="t-display">窗口未聚焦</div>
-        <div className="t-body" style={{ opacity: 0.85 }}>
-          扫码枪此刻不会输入，购物车与记录也不会误触
-        </div>
         <div className="veil-hint">
           <MousePointerClick size={20} strokeWidth={2.4} />
           点屏幕任意位置回到前台

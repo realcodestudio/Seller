@@ -20,3 +20,12 @@ export function invokeTauri(
   if (!invoke) throw new Error("当前不是桌面端");
   return invoke(cmd, args);
 }
+
+/** 外部链接交给系统默认浏览器，桌面版不另开窗口 */
+export async function openExternal(url: string): Promise<void> {
+  if (isDesktop()) {
+    await invokeTauri("open_url", { url });
+    return;
+  }
+  window.open(url, "_blank", "noopener,noreferrer");
+}

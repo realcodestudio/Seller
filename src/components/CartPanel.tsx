@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import {
   BadgePercent,
   Banknote,
+  Check,
   MessageCircle,
   Minus,
   Plus,
@@ -63,6 +65,22 @@ export default function CartPanel({
   onDiscount,
 }: Props) {
   const count = cart.reduce((sum, l) => sum + l.qty, 0);
+  /**
+   * 二次确认：第一下只把按钮换成「确认」，第二下才记账。
+   * 记的是这一单的件数和应收，车上或优惠一变就对不上，自动退回「结账」。
+   */
+  const [confirmFor, setConfirmFor] = useState<string | null>(null);
+  const order = `${count}·${pricing.due}`;
+  const armed = confirmFor === order;
+
+  const tapCheckout = () => {
+    if (!armed) {
+      setConfirmFor(order);
+      return;
+    }
+    setConfirmFor(null);
+    onCheckout();
+  };
 
   return (
     <section className="card" data-cart-target="">
@@ -243,13 +261,17 @@ export default function CartPanel({
 
         <div className="checkout-row">
           <button
-            className="btn btn-checkout"
+            className={`btn btn-checkout${armed ? " btn-checkout-on" : ""}`}
             disabled={cart.length === 0}
-            onClick={onCheckout}
+            onClick={tapCheckout}
           >
             <span className="flex items-center gap-3">
-              <Wallet size={23} strokeWidth={2.2} />
-              结账
+              {armed ? (
+                <Check size={23} strokeWidth={2.6} />
+              ) : (
+                <Wallet size={23} strokeWidth={2.2} />
+              )}
+              {armed ? "确认" : "结账"}
             </span>
           </button>
           <button

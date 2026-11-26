@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ImagePlus, RefreshCw, Wallpaper, X } from "lucide-react";
+import { ImagePlus, RefreshCw, RotateCcw, Wallpaper, X } from "lucide-react";
 import Dialog from "./Dialog";
 import Switch from "./Switch";
 import Tile from "./Tile";
@@ -9,6 +9,7 @@ import {
   BG_SOURCE_LABELS,
   BLUR_LEVELS,
   RANDOM_BG_API,
+  UI_SCALE,
   useAppSettings,
   type AppSettings,
   type BgSource,
@@ -110,7 +111,7 @@ export default function SettingsDialog({ open, onClose, onNotify }: Props) {
       onClose={onClose}
       width={620}
       title="外观设置"
-      subtitle="主题强调色与全局背景"
+      subtitle="主题强调色、界面缩放与全局背景"
       footer={
         <button className="btn btn-filled" onClick={onClose}>
           完成
@@ -147,6 +148,41 @@ export default function SettingsDialog({ open, onClose, onNotify }: Props) {
         <span className="muted" style={{ marginLeft: 4 }}>
           {settings.accent.toUpperCase()}
         </span>
+      </div>
+
+      <div className="divider" />
+
+      <div className="t-label" style={{ opacity: 0.7, marginBottom: 10 }}>
+        界面缩放
+      </div>
+      <div className="flex items-center gap-2" style={{ marginBottom: 14 }}>
+        <span className="muted" style={{ flex: "none" }}>
+          {UI_SCALE.min}%
+        </span>
+        <input
+          className="zoom-slider"
+          type="range"
+          min={UI_SCALE.min}
+          max={UI_SCALE.max}
+          step={UI_SCALE.step}
+          value={settings.uiScale}
+          aria-label="界面缩放比例"
+          onChange={(e) => void write({ uiScale: Number(e.target.value) })}
+        />
+        <span className="muted" style={{ flex: "none" }}>
+          {UI_SCALE.max}%
+        </span>
+        <span className="zoom-value">{settings.uiScale}%</span>
+        {settings.uiScale !== UI_SCALE.default && (
+          <button
+            type="button"
+            className="btn btn-text"
+            onClick={() => void write({ uiScale: UI_SCALE.default })}
+          >
+            <RotateCcw size={18} aria-hidden="true" />
+            恢复 100%
+          </button>
+        )}
       </div>
 
       <div className="divider" />

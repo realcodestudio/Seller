@@ -1,6 +1,6 @@
 "use client";
 
-import { Archive, FileJson } from "lucide-react";
+import { FileJson } from "lucide-react";
 import Dialog from "./Dialog";
 import Tile from "./Tile";
 import { presetCounts } from "@/lib/export-preset";
@@ -13,7 +13,7 @@ interface Props {
   records: SaleRecord[];
   cart: CartLine[];
   onClose: () => void;
-  onPick: (kind: "json" | "zip") => void;
+  onExport: () => void;
 }
 
 const FACT_TONES = [
@@ -23,14 +23,14 @@ const FACT_TONES = [
   ["var(--md-surface-container-high)", "var(--md-on-surface-variant)"],
 ] as const;
 
-/** 导出活动预设：先说清包里有什么，再选格式 */
+/** 导出活动预设：先说清文件里有什么，再落盘 */
 export default function PresetExportDialog({
   open,
   activity,
   records,
   cart,
   onClose,
-  onPick,
+  onExport,
 }: Props) {
   if (!activity) return null;
   const counts = presetCounts(activity, records, cart);
@@ -87,32 +87,15 @@ export default function PresetExportDialog({
         ))}
       </div>
 
-      <div className="grid gap-3" style={{ gridTemplateColumns: "1fr 1fr", marginTop: 20 }}>
-        <Tile
-          icon={FileJson}
-          label="JSON 单文件"
-          hint="图片内嵌，一份存全部"
-          tone="primary"
-          iconSize={30}
-          style={{ minHeight: 108 }}
-          onClick={() => onPick("json")}
-        />
-        <Tile
-          icon={Archive}
-          label="ZIP 预设包"
-          hint="图片独立存放 + Excel 报表"
-          tone="tonal"
-          iconSize={30}
-          style={{ minHeight: 108 }}
-          onClick={() => onPick("zip")}
-        />
-      </div>
-
-      <div className="muted" style={{ marginTop: 14 }}>
-        两种格式都带全部字段：商品与价格、条码、分类、进货件数、商品图、活动头图、顾客屏宣传图，
-        售出记录里的订单号、支付单号、备注、审计状态、现金找零、整单优惠，以及购物车。
-        JSON 可读回；ZIP 里的图片是普通 jpg/png 文件，可以直接翻看。
-      </div>
+      <Tile
+        icon={FileJson}
+        label="导出 JSON 单文件"
+        hint="含全部图片"
+        tone="primary"
+        iconSize={30}
+        style={{ minHeight: 108, marginTop: 20, width: "100%" }}
+        onClick={onExport}
+      />
     </Dialog>
   );
 }

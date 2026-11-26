@@ -67,9 +67,7 @@ export function parsePreset(raw: string, bytes: number): PresetData {
 
   const rawActivity = asObject(preset.activity);
   if (!preset.activity && Array.isArray(preset.products)) {
-    throw new Error(
-      "这是 ZIP 包内的 activity.json，图片没有内嵌，无法单独导回",
-    );
+    throw new Error("这是旧版预设包里的 activity.json，图片没有内嵌，无法单独导回");
   }
   const rawProducts = asArray(rawActivity.products);
   if (rawProducts.length === 0) throw new Error("预设里没有任何商品，无法导入");

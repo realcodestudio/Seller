@@ -12,12 +12,12 @@ html.has-titlebar body {
   padding-top: var(--titlebar);
 }
 
-/* 页面里的整屏高度得让开这一条，否则底部被顶出窗口 */
+/* 页面里的整屏高度得让开这一条，否则底部被顶出窗口；vh 不参与 zoom，先除再减标题栏 */
 html.has-titlebar .h-screen {
-  height: calc(100vh - var(--titlebar));
+  height: calc(100vh / var(--ui-zoom) - var(--titlebar));
 }
 html.has-titlebar .min-h-screen {
-  min-height: calc(100vh - var(--titlebar));
+  min-height: calc(100vh / var(--ui-zoom) - var(--titlebar));
 }
 
 /* 提示条本来贴顶，现在从标题栏下面起 */

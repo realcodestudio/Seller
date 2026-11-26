@@ -20,8 +20,8 @@ export default function SaveChip() {
     <button
       type="button"
       className="badge bar-chip"
-      aria-label="有改动未写入本机存储，点击重试"
-      title="本机存储写入失败，通常是空间已满，点这里补写"
+      aria-label="存储写入失败，点击重试"
+      title="存储写入失败，点击重试"
       onClick={() => void retrySaves()}
       style={{
         background: "var(--md-error-container)",

@@ -25,9 +25,22 @@ export const BG_SOURCE_LABELS: Record<BgSource, string> = {
   custom: "本地图片",
 };
 
+/** 界面缩放：百分比，整站一起放大缩小 */
+export const UI_SCALE = { min: 80, max: 160, step: 5, default: 100 } as const;
+
+export const clampScale = (raw: unknown): number => {
+  const value = typeof raw === "number" ? Math.round(raw) : NaN;
+  if (!Number.isFinite(value) || value < UI_SCALE.min || value > UI_SCALE.max) {
+    return UI_SCALE.default;
+  }
+  return value;
+};
+
 export interface AppSettings {
   /** 主题强调色，六位 hex；所有主色/容器色由它算出来 */
   accent: string;
+  /** 界面缩放百分比 */
+  uiScale: number;
   backgroundEnabled: boolean;
   /** BLUR_LEVELS 的下标 */
   blur: number;
@@ -42,6 +55,7 @@ export interface AppSettings {
 
 export const DEFAULT_SETTINGS: AppSettings = {
   accent: DEFAULT_ACCENT,
+  uiScale: UI_SCALE.default,
   backgroundEnabled: false,
   blur: 2,
   source: "random",
@@ -63,6 +77,7 @@ export function normalizeSettings(raw: unknown): AppSettings {
   const legacyImage = typeof item.homeImage === "string" ? item.homeImage : "";
   return {
     accent: normalizeAccent(item.accent),
+    uiScale: clampScale(item.uiScale),
     backgroundEnabled: item.backgroundEnabled === true,
     blur: typeof item.blur === "number" && BLUR_LEVELS[item.blur] ? item.blur : DEFAULT_SETTINGS.blur,
     source,

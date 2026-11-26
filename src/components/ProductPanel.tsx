@@ -218,7 +218,7 @@ export default function ProductPanel({
                   tabIndex={0}
                   className={`goods ${sel ? "goods-selected" : ""}${out ? " goods-out" : ""}`}
                   aria-label={
-                    `${p.name}，点击加入购物车，长按显示选项` +
+                    `${p.name}，加入购物车` +
                     (badge ? `，${badge.text}` : "")
                   }
                   onClick={() => tapProduct(p)}

@@ -12,8 +12,8 @@ import SaveChip from "@/components/SaveChip";
 import SettingsDialog from "@/components/SettingsDialog";
 import Tile from "@/components/Tile";
 import Toast, { type ToastState } from "@/components/Toast";
-import { downloadPresetJson, downloadPresetZip } from "@/lib/export-preset";
-import { expandToViewport } from "@/lib/enter-expand";
+import { downloadPresetJson } from "@/lib/export-preset";
+import { markOpenOrigin } from "@/lib/open-transition";
 import { activityCover } from "@/lib/product-image";
 import type { PresetData } from "@/lib/import-preset";
 import {
@@ -24,13 +24,14 @@ import {
   useRecords,
 } from "@/lib/store";
 import {
-  formatTime,
   onStorageWarning,
   uid,
   writeSnapshot,
   yuan,
 } from "@/lib/storage";
 import { useFlipOrder } from "@/lib/use-flip";
+import { APP_VERSION, REPO_URL } from "@/lib/version";
+import { openExternal } from "@/lib/desktop";
 import type { Activity, CartLine } from "@/lib/types";
 
 export default function ActivityPicker() {
@@ -83,20 +84,17 @@ export default function ActivityPicker() {
     setToast({ text: `已重新开放「${activity.name}」` });
   };
 
-  const exportPreset = async (kind: "json" | "zip") => {
+  const exportPreset = async () => {
     if (!exporting) return;
     const own = records.filter((r) => r.activityId === exporting.id);
-    const file =
-      kind === "json"
-        ? await downloadPresetJson(exporting, own, exportCart)
-        : await downloadPresetZip(exporting, own, exportCart);
+    const file = await downloadPresetJson(exporting, own, exportCart);
     setExporting(null);
     setToast({ text: file ? `已导出 ${file}` : "已取消导出" });
   };
 
-  /** 进活动界面就盖个时间戳，这张卡片下次排在最前；同时把卡片放大铺到整屏 */
+  /** 进活动界面就盖个时间戳，这张卡片下次排在最前；缩放原点交给目标页 */
   const openActivity = (activity: Activity, card: HTMLElement) => {
-    expandToViewport(card, activity.cover || activityCover(activity.name, activity.date));
+    markOpenOrigin(card);
     const lastUsedAt = new Date().toISOString();
     setActivities((prev) =>
       prev.map((a) => (a.id === activity.id ? { ...a, lastUsedAt } : a)),
@@ -198,7 +196,10 @@ export default function ActivityPicker() {
       <main
         ref={gridRef}
         className="grid gap-4 p-8"
-        style={{ gridTemplateColumns: "repeat(auto-fill, minmax(400px, 1fr))" }}
+        style={{
+          gridTemplateColumns: "repeat(auto-fill, minmax(400px, 1fr))",
+          paddingBottom: 52,
+        }}
       >
         {!activitiesReady && (
           <div className="muted" style={{ gridColumn: "1 / -1" }}>
@@ -400,6 +401,36 @@ export default function ActivityPicker() {
         </button>
       </main>
 
+      <div
+        style={{
+          position: "fixed",
+          left: 22,
+          bottom: 16,
+          display: "flex",
+          alignItems: "center",
+          gap: 7,
+          pointerEvents: "none",
+          fontSize: 13,
+          fontWeight: 650,
+          letterSpacing: "0.04em",
+          fontVariantNumeric: "tabular-nums",
+          color: "var(--md-on-surface-variant)",
+        }}
+      >
+        <span style={{ opacity: 0.62 }}>v{APP_VERSION}</span>
+        <button
+          type="button"
+          className="repo-mark"
+          aria-label="GitHub 仓库"
+          title="GitHub 仓库"
+          onClick={() => void openExternal(REPO_URL)}
+        >
+          <svg viewBox="0 0 16 16" width={13} height={13} fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.05-.13-.36-.92.08-1.92 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.01.13 1.79.06 1.98.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+          </svg>
+        </button>
+      </div>
+
       <ActivityForm
         open={formOpen}
         activity={editing}
@@ -412,7 +443,7 @@ export default function ActivityPicker() {
         records={exporting ? records.filter((r) => r.activityId === exporting.id) : []}
         cart={exportCart}
         onClose={() => setExporting(null)}
-        onPick={exportPreset}
+        onExport={exportPreset}
       />
       <PresetImportDialog
         open={importOpen}
@@ -450,29 +481,30 @@ export default function ActivityPicker() {
       >
         {deleting && (
           <>
-            <div className="t-body">
-              这场活动有 {deleting.products.length} 件货物，已成交{" "}
-              {revenue.get(deleting.id)?.count ?? 0} 笔 ·{" "}
-              {yuan(revenue.get(deleting.id)?.total ?? 0)}。
+            <div className="fact-grid">
+              {[
+                { label: "货物", value: `${deleting.products.length} 件` },
+                { label: "成交", value: `${revenue.get(deleting.id)?.count ?? 0} 笔` },
+                { label: "金额", value: yuan(revenue.get(deleting.id)?.total ?? 0) },
+              ].map((fact) => (
+                <div className="fact-box" key={fact.label}>
+                  <div className="t-label" style={{ opacity: 0.72 }}>
+                    {fact.label}
+                  </div>
+                  <div className="fact-value">{fact.value}</div>
+                </div>
+              ))}
             </div>
             <div
               className="t-body"
-              style={{ marginTop: 12, color: "var(--md-error)", fontWeight: 700 }}
+              style={{ marginTop: 14, color: "var(--md-error)", fontWeight: 700 }}
             >
               活动本身、货物与价格设置一并删除，无法恢复。
-            </div>
-            <div className="muted" style={{ marginTop: 6 }}>
-              售出记录保留，报表与导出预设里仍能查到这一场。
             </div>
           </>
         )}
       </Dialog>
       <Toast toast={toast} />
-
-      <footer className="muted" style={{ padding: "0 32px 24px" }}>
-        数据保存在本机浏览器中 · 最近更新{" "}
-        {records[0] ? formatTime(records[0].time) : "尚无成交"}
-      </footer>
     </div>
   );
 }
